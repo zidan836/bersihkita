@@ -1,0 +1,6 @@
+{
+  "name": "BersihKita",
+  "description": "Aplikasi edukasi pemilahan sampah, bank sampah, jadwal pengangkutan, setor & jemput sampah, serta penukaran poin saldo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
