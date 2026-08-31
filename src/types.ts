@@ -11,7 +11,16 @@ export type AppView =
   | 'jadwal'
   | 'poin-saldo'
   | 'riwayat'
-  | 'profil';
+  | 'profil'
+  | 'chat-ai';
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'model';
+  text: string;
+  timestamp: string;
+  isStreaming?: boolean;
+}
 
 export type WasteCategoryType = 'organik' | 'anorganik' | 'plastik' | 'kertas' | 'logam' | 'kaca';
 

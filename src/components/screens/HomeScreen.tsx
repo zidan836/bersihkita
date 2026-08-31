@@ -12,9 +12,13 @@ import {
   RotateCw,
   Star,
   Wallet,
-  FileText
+  FileText,
+  Bot,
+  Sparkles,
+  ChevronRight
 } from 'lucide-react';
 import { AppView, UserProfile, TransactionItem } from '../../types';
+import { PAK_IMRON_PHOTO } from '../../assets/imronAvatar';
 
 interface HomeScreenProps {
   user: UserProfile;
@@ -155,6 +159,43 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <p className="font-heading font-extrabold text-lg text-[#1b1c1c] mt-0.5">
               Rp{user.totalPointsWithdrawn.toLocaleString('id-ID')}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5. Imron AI Chat Interactive Banner */}
+      <section 
+        onClick={() => onNavigate('chat-ai')}
+        className="bg-gradient-to-r from-[#0d631b] via-[#166527] to-[#1e7e34] rounded-3xl p-4.5 text-white shadow-[0_6px_20px_rgba(13,99,27,0.25)] relative overflow-hidden cursor-pointer hover:shadow-lg transition-all group active:scale-98"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5">
+            <div className="w-13 h-13 rounded-2xl overflow-hidden ring-2 ring-white/40 shadow-sm group-hover:scale-105 transition-transform flex-shrink-0 bg-[#c9e7ca]">
+              <img
+                src={PAK_IMRON_PHOTO}
+                alt="Pak Imron AI"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-heading font-extrabold text-base tracking-tight text-white">
+                  Tanya Pak Imron (AI)
+                </span>
+                <span className="bg-[#c9e7ca] text-[#07200e] text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <Sparkles className="w-2.5 h-2.5" />
+                  Pakar
+                </span>
+              </div>
+              <p className="text-xs text-white/90 mt-0.5">
+                Tanya waktu penguraian & tips pilah sampah
+              </p>
+            </div>
+          </div>
+          
+          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#0d631b] transition-colors flex-shrink-0">
+            <ChevronRight className="w-5 h-5" />
           </div>
         </div>
       </section>

@@ -2,7 +2,11 @@ import { WasteCategory, BankSampah, ScheduleItem, TransactionItem, UserProfile }
 import imgGedawang from '../assets/images/bank_gedawang_asri_1787890777354.jpg';
 import imgPandhawa from '../assets/images/bank_pandhawa_1787890750603.jpg';
 import imgAlamanda from '../assets/images/bank_alamanda_1787890736600.jpg';
-import imgResikBecik from '../assets/images/bank_resik_becik_1787890762741.jpg';
+import imgBerkahKontainer from '../assets/images/bank_berkah_kontainer_1788148213698.jpg';
+import imgResikBecikReal from '../assets/images/bank_resik_becik_real_1788148234953.jpg';
+import imgTheGadeReal from '../assets/images/bank_the_gade_real_1788148255111.jpg';
+import imgLumintuMijen from '../assets/images/bank_lumintu_mijen_1788148276838.jpg';
+import imgOmahResik from '../assets/images/bank_omah_resik_1788148295802.jpg';
 
 export const WASTE_CATEGORIES: WasteCategory[] = [
   {
@@ -99,6 +103,69 @@ export const WASTE_CATEGORIES: WasteCategory[] = [
 
 export const INITIAL_BANK_SAMPAH: BankSampah[] = [
   {
+    id: 'bs-the-gade',
+    name: 'Bank Sampah The Gade Clean & Gold',
+    address: 'Jl. Bukit Sendangmulyo, Kec. Tembalang, Kota Semarang',
+    district: 'Kec. Tembalang',
+    distance: '3,1 km',
+    lat: -7.0385,
+    lng: 110.4552,
+    isOpen: true,
+    openingHours: 'Buka hingga 16.30',
+    categories: ['Plastik', 'Logam', 'Kertas', 'Emas Daur Ulang'],
+    image: imgTheGadeReal,
+    phone: '0812-9988-7766',
+    rating: 5.0,
+    priceList: [
+      { name: 'Botol Plastik PET Bening', price: 2700, unit: 'kg' },
+      { name: 'Kaleng Logam & Aluminium', price: 12500, unit: 'kg' },
+      { name: 'Kardus Box Bersih', price: 1900, unit: 'kg' },
+      { name: 'Konversi Saldo Emas Pegadaian', price: 11000, unit: 'gram' }
+    ]
+  },
+  {
+    id: 'bs-resik-becik-krobokan',
+    name: 'Bank Sampah Resik Becik (Krobokan)',
+    address: 'Jl. Cokrokembang No. 11, Krobokan, Kec. Semarang Barat, Kota Semarang',
+    district: 'Kec. Semarang Barat',
+    distance: '4,6 km',
+    lat: -6.9748,
+    lng: 110.3982,
+    isOpen: true,
+    openingHours: 'Buka hingga 16.00',
+    categories: ['Plastik', 'Kertas', 'Minyak Jelantah', 'Logam'],
+    image: imgResikBecikReal,
+    phone: '0821-3377-6655',
+    rating: 4.9,
+    priceList: [
+      { name: 'Botol Plastik PET / Mineral', price: 2600, unit: 'kg' },
+      { name: 'Minyak Jelantah Bersih', price: 6800, unit: 'liter' },
+      { name: 'Kardus Box Cokelat', price: 1900, unit: 'kg' },
+      { name: 'Koran & Majalah Bekas', price: 1700, unit: 'kg' }
+    ]
+  },
+  {
+    id: 'bs-berkah-kontainer',
+    name: 'Bank Sampah Berkah (Kontainer Edukasi)',
+    address: 'Kawasan Taman Hijau Kota, Kec. Banyumanik, Kota Semarang',
+    district: 'Kec. Banyumanik',
+    distance: '1,5 km',
+    lat: -7.0712,
+    lng: 110.4225,
+    isOpen: true,
+    openingHours: 'Buka hingga 16.00',
+    categories: ['Plastik', 'Kertas', 'Organik', 'Logam'],
+    image: imgBerkahKontainer,
+    phone: '0813-2899-7788',
+    rating: 4.9,
+    priceList: [
+      { name: 'Botol PET Bersih', price: 2600, unit: 'kg' },
+      { name: 'Kardus Box Cokelat', price: 1850, unit: 'kg' },
+      { name: 'Sampah Organik Kompos', price: 600, unit: 'kg' },
+      { name: 'Kaleng Minuman Aluminium', price: 12000, unit: 'kg' }
+    ]
+  },
+  {
     id: 'bs-lumintu',
     name: 'Bank Sampah Lumintu',
     address: 'Jl. Raya Mijen No. 12, Kel. Jatisari, Kec. Mijen, Kota Semarang',
@@ -109,7 +176,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Organik'],
-    image: imgAlamanda,
+    image: imgLumintuMijen,
     phone: '0813-2899-4321',
     rating: 4.9,
     priceList: [
@@ -120,44 +187,44 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     ]
   },
   {
-    id: 'bs-mangunsari',
-    name: 'Bank Sampah Mangunsari',
-    address: 'RT 06 RW 01, Kelurahan Mangunsari, Kec. Gunungpati, Kota Semarang',
-    district: 'Kec. Gunungpati',
-    distance: '2,1 km',
-    lat: -7.0725,
-    lng: 110.3789,
+    id: 'bs-omah-resik',
+    name: 'Bank Sampah Omah Resik',
+    address: 'Jl. Majapahit Raya / Tlogosari Kulon, Kec. Pedurungan, Kota Semarang',
+    district: 'Kec. Pedurungan',
+    distance: '6,5 km',
+    lat: -7.0015,
+    lng: 110.4682,
     isOpen: true,
-    openingHours: 'Buka hingga 15.30',
-    categories: ['Plastik', 'Kertas', 'Organik', 'Logam'],
-    image: imgAlamanda,
-    phone: '0857-4188-9920',
-    rating: 4.9,
+    openingHours: 'Buka hingga 17.00',
+    categories: ['Plastik', 'Kertas', 'Logam', 'Elektronik'],
+    image: imgOmahResik,
+    phone: '0812-8877-6655',
+    rating: 5.0,
     priceList: [
-      { name: 'Kardus Box & Karton Tebal', price: 1900, unit: 'kg' },
-      { name: 'Botol Plastik PET / Mineral', price: 2600, unit: 'kg' },
-      { name: 'Sampah Organik Olahan Kompos', price: 600, unit: 'kg' },
-      { name: 'Kaleng Minuman Aluminium', price: 11500, unit: 'kg' }
+      { name: 'Sampah Elektronik / E-Waste', price: 8500, unit: 'kg' },
+      { name: 'Botol Plastik Bersih', price: 2500, unit: 'kg' },
+      { name: 'Kardus Box Cokelat', price: 1850, unit: 'kg' }
     ]
   },
   {
-    id: 'bs-alamanda',
-    name: 'Bank Sampah Alamanda',
-    address: 'Jl. Sekaran Raya No. 45, Sekaran, Kec. Gunungpati, Kota Semarang',
-    district: 'Kec. Gunungpati',
-    distance: '2,9 km',
-    lat: -7.0548,
-    lng: 110.3921,
+    id: 'bs-gedawang-asri',
+    name: 'Bank Sampah Gedawang Asri',
+    address: 'Tejosari 2, Gedawang, Kec. Banyumanik, Kota Semarang',
+    district: 'Kec. Banyumanik',
+    distance: '0,8 km',
+    lat: -7.0782,
+    lng: 110.4285,
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
-    categories: ['Plastik', 'Kertas', 'Logam', 'Kaca'],
+    categories: ['Plastik', 'Kertas', 'Logam', 'Anorganik'],
     image: imgGedawang,
-    phone: '0812-3490-1122',
-    rating: 4.8,
+    phone: '0812-2589-4100',
+    rating: 4.9,
     priceList: [
-      { name: 'Botol & Gelas Mineral Bersih', price: 2500, unit: 'kg' },
-      { name: 'Kertas HVS & Buku Bekas', price: 1600, unit: 'kg' },
-      { name: 'Botol Kaca Bening', price: 800, unit: 'kg' }
+      { name: 'Botol Plastik PET Bersih', price: 2500, unit: 'kg' },
+      { name: 'Kardus Box Cokelat', price: 1800, unit: 'kg' },
+      { name: 'Kaleng Aluminium', price: 12000, unit: 'kg' },
+      { name: 'Kertas HVS & Buku Bekas', price: 1500, unit: 'kg' }
     ]
   },
   {
@@ -182,6 +249,67 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     ]
   },
   {
+    id: 'bs-alamanda',
+    name: 'Bank Sampah Alamanda',
+    address: 'Jl. Sekaran Raya No. 45, Sekaran, Kec. Gunungpati, Kota Semarang',
+    district: 'Kec. Gunungpati',
+    distance: '2,9 km',
+    lat: -7.0548,
+    lng: 110.3921,
+    isOpen: true,
+    openingHours: 'Buka hingga 16.00',
+    categories: ['Plastik', 'Kertas', 'Logam', 'Kaca'],
+    image: imgAlamanda,
+    phone: '0812-3490-1122',
+    rating: 4.8,
+    priceList: [
+      { name: 'Botol & Gelas Mineral Bersih', price: 2500, unit: 'kg' },
+      { name: 'Kertas HVS & Buku Bekas', price: 1600, unit: 'kg' },
+      { name: 'Botol Kaca Bening', price: 800, unit: 'kg' }
+    ]
+  },
+  {
+    id: 'bs-mangunsari',
+    name: 'Bank Sampah Mangunsari',
+    address: 'RT 06 RW 01, Kelurahan Mangunsari, Kec. Gunungpati, Kota Semarang',
+    district: 'Kec. Gunungpati',
+    distance: '2,1 km',
+    lat: -7.0725,
+    lng: 110.3789,
+    isOpen: true,
+    openingHours: 'Buka hingga 15.30',
+    categories: ['Plastik', 'Kertas', 'Organik', 'Logam'],
+    image: imgLumintuMijen,
+    phone: '0857-4188-9920',
+    rating: 4.9,
+    priceList: [
+      { name: 'Kardus Box & Karton Tebal', price: 1900, unit: 'kg' },
+      { name: 'Botol Plastik PET / Mineral', price: 2600, unit: 'kg' },
+      { name: 'Sampah Organik Olahan Kompos', price: 600, unit: 'kg' },
+      { name: 'Kaleng Minuman Aluminium', price: 11500, unit: 'kg' }
+    ]
+  },
+  {
+    id: 'bs-payung-lestari',
+    name: 'Bank Sampah Payung Lestari',
+    address: 'Jl. Pudakpayung Asri RT 02 RW 03, Kel. Pudakpayung, Kec. Banyumanik, Kota Semarang',
+    district: 'Kec. Banyumanik',
+    distance: '1,8 km',
+    lat: -7.0945,
+    lng: 110.4172,
+    isOpen: true,
+    openingHours: 'Buka hingga 16.00',
+    categories: ['Plastik', 'Kertas', 'Logam', 'Kaca'],
+    image: imgTheGadeReal,
+    phone: '0877-3312-5544',
+    rating: 4.9,
+    priceList: [
+      { name: 'Botol Plastik PET Bening', price: 2550, unit: 'kg' },
+      { name: 'Kardus Box Bekas', price: 1800, unit: 'kg' },
+      { name: 'Pecahan Botol Kaca', price: 700, unit: 'kg' }
+    ]
+  },
+  {
     id: 'bs-ngudi-lestari',
     name: 'Bank Sampah Ngudi Lestari',
     address: 'RT 03 RW 04, Kelurahan Tinjomoyo, Kec. Banyumanik, Kota Semarang',
@@ -192,7 +320,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
     categories: ['Plastik', 'Kertas', 'Minyak Jelantah', 'Logam'],
-    image: imgResikBecik,
+    image: imgResikBecikReal,
     phone: '0858-6612-9087',
     rating: 4.9,
     priceList: [
@@ -212,33 +340,13 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 15.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Organik'],
-    image: imgGedawang,
+    image: imgBerkahKontainer,
     phone: '0812-7788-3344',
     rating: 4.8,
     priceList: [
       { name: 'Botol Plastik Campur', price: 2300, unit: 'kg' },
       { name: 'Kertas Koran & Majalah', price: 1500, unit: 'kg' },
       { name: 'Kaleng Logam & Seng', price: 3800, unit: 'kg' }
-    ]
-  },
-  {
-    id: 'bs-payung-lestari',
-    name: 'Bank Sampah Payung Lestari',
-    address: 'Jl. Pudakpayung Asri RT 02 RW 03, Kel. Pudakpayung, Kec. Banyumanik, Kota Semarang',
-    district: 'Kec. Banyumanik',
-    distance: '1,8 km',
-    lat: -7.0945,
-    lng: 110.4172,
-    isOpen: true,
-    openingHours: 'Buka hingga 16.00',
-    categories: ['Plastik', 'Kertas', 'Logam', 'Kaca'],
-    image: imgPandhawa,
-    phone: '0877-3312-5544',
-    rating: 4.9,
-    priceList: [
-      { name: 'Botol Plastik PET Bening', price: 2550, unit: 'kg' },
-      { name: 'Kardus Box Bekas', price: 1800, unit: 'kg' },
-      { name: 'Pecahan Botol Kaca', price: 700, unit: 'kg' }
     ]
   },
   {
@@ -272,7 +380,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 17.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Minyak Jelantah'],
-    image: imgResikBecik,
+    image: imgResikBecikReal,
     phone: '0822-4455-6677',
     rating: 4.8,
     priceList: [
@@ -292,33 +400,13 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 15.30',
     categories: ['Plastik', 'Kertas', 'Organik', 'Logam'],
-    image: imgAlamanda,
+    image: imgLumintuMijen,
     phone: '0852-9900-1123',
     rating: 4.7,
     priceList: [
       { name: 'Botol Minuman Plastik', price: 2400, unit: 'kg' },
       { name: 'Kardus dan Buku', price: 1750, unit: 'kg' },
       { name: 'Kompos Pupuk Organik', price: 700, unit: 'kg' }
-    ]
-  },
-  {
-    id: 'bs-omah-resik',
-    name: 'Bank Sampah Omah Resik',
-    address: 'Jl. Majapahit Raya / Tlogosari Kulon, Kec. Pedurungan, Kota Semarang',
-    district: 'Kec. Pedurungan',
-    distance: '6,5 km',
-    lat: -7.0015,
-    lng: 110.4682,
-    isOpen: true,
-    openingHours: 'Buka hingga 17.00',
-    categories: ['Plastik', 'Kertas', 'Logam', 'Elektronik'],
-    image: imgPandhawa,
-    phone: '0812-8877-6655',
-    rating: 5.0,
-    priceList: [
-      { name: 'Sampah Elektronik / E-Waste', price: 8500, unit: 'kg' },
-      { name: 'Botol Plastik Bersih', price: 2500, unit: 'kg' },
-      { name: 'Kardus Box Cokelat', price: 1850, unit: 'kg' }
     ]
   },
   {
@@ -332,7 +420,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Anorganik'],
-    image: imgGedawang,
+    image: imgOmahResik,
     phone: '0813-6677-8899',
     rating: 4.8,
     priceList: [
@@ -372,7 +460,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Minyak Jelantah'],
-    image: imgPandhawa,
+    image: imgResikBecikReal,
     phone: '0812-4433-2211',
     rating: 4.8,
     priceList: [
@@ -392,7 +480,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.30',
     categories: ['Plastik', 'Kertas', 'Logam', 'Kardus'],
-    image: imgResikBecik,
+    image: imgTheGadeReal,
     phone: '0856-1122-9988',
     rating: 4.9,
     priceList: [
@@ -412,7 +500,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 17.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Anorganik'],
-    image: imgGedawang,
+    image: imgBerkahKontainer,
     phone: '0813-5566-7788',
     rating: 4.7,
     priceList: [
@@ -432,7 +520,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 15.30',
     categories: ['Plastik', 'Kertas', 'Organik', 'Logam'],
-    image: imgAlamanda,
+    image: imgPandhawa,
     phone: '0857-9988-1122',
     rating: 4.9,
     priceList: [
@@ -452,7 +540,7 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
     isOpen: true,
     openingHours: 'Buka hingga 16.00',
     categories: ['Plastik', 'Kertas', 'Logam', 'Organik'],
-    image: imgPandhawa,
+    image: imgLumintuMijen,
     phone: '0812-7711-4455',
     rating: 4.8,
     priceList: [
@@ -480,48 +568,6 @@ export const INITIAL_BANK_SAMPAH: BankSampah[] = [
       { name: 'Kertas Arsip Kuliah & HVS', price: 2000, unit: 'kg' },
       { name: 'Kardus Box Cokelat', price: 1850, unit: 'kg' },
       { name: 'Botol Kaca Minuman', price: 800, unit: 'kg' }
-    ]
-  },
-  {
-    id: 'bs-gedawang-asri',
-    name: 'Bank Sampah Gedawang Asri',
-    address: 'Tejosari 2, Gedawang, Kec. Banyumanik, Kota Semarang',
-    district: 'Kec. Banyumanik',
-    distance: '0,8 km',
-    lat: -7.0782,
-    lng: 110.4285,
-    isOpen: true,
-    openingHours: 'Buka hingga 16.00',
-    categories: ['Plastik', 'Kertas', 'Logam', 'Anorganik'],
-    image: imgGedawang,
-    phone: '0812-2589-4100',
-    rating: 4.9,
-    priceList: [
-      { name: 'Botol Plastik PET Bersih', price: 2500, unit: 'kg' },
-      { name: 'Kardus Box Cokelat', price: 1800, unit: 'kg' },
-      { name: 'Kaleng Aluminium', price: 12000, unit: 'kg' },
-      { name: 'Kertas HVS & Buku Bekas', price: 1500, unit: 'kg' }
-    ]
-  },
-  {
-    id: 'bs-resik-becik',
-    name: 'Bank Sampah Resik Becik',
-    address: 'Jl. Rejomulyo No. 15, Kec. Semarang Timur, Kota Semarang',
-    district: 'Kec. Semarang Timur',
-    distance: '3,4 km',
-    lat: -6.9745,
-    lng: 110.4352,
-    isOpen: true,
-    openingHours: 'Buka hingga 17.00',
-    categories: ['Plastik', 'Kertas', 'Kerajinan', 'Logam'],
-    image: imgResikBecik,
-    phone: '0821-3377-6655',
-    rating: 5.0,
-    priceList: [
-      { name: 'Bungkus Kopi / Sachet Kraft', price: 3000, unit: 'kg' },
-      { name: 'Botol Plastik & Kresek Olahan', price: 2200, unit: 'kg' },
-      { name: 'Koran, Majalah, & Kertas', price: 1600, unit: 'kg' },
-      { name: 'Kerajinan Tas Daur Ulang', price: 25000, unit: 'pcs' }
     ]
   }
 ];

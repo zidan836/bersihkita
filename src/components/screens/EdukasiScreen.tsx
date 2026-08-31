@@ -9,17 +9,20 @@ import {
   Sprout,
   Wine,
   HelpCircle,
-  Sparkles
+  Sparkles,
+  Bot,
+  MessageSquare
 } from 'lucide-react';
 import { WasteCategoryType, AppView } from '../../types';
 import { WASTE_CATEGORIES } from '../../data/mockData';
+import { PAK_IMRON_PHOTO } from '../../assets/imronAvatar';
 
 interface EdukasiScreenProps {
   onStartSetor: (selectedCategory: WasteCategoryType, weightKg: number) => void;
   onNavigate: (view: AppView) => void;
 }
 
-export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor }) => {
+export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor, onNavigate }) => {
   const [selectedCatId, setSelectedCatId] = useState<WasteCategoryType>('organik');
   const [checkedCategory, setCheckedCategory] = useState<WasteCategoryType>('plastik');
   const [weightKg, setWeightKg] = useState<number>(2.5);
@@ -64,6 +67,40 @@ export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor }) =>
         <p className="text-xs text-[#707a6c] leading-relaxed max-w-sm mx-auto">
           Pelajari cara memilah sampah dengan benar dan mulai kumpulkan poin untuk lingkungan yang lebih bersih.
         </p>
+      </section>
+
+      {/* AI Imron Consultation Card */}
+      <section 
+        onClick={() => onNavigate('chat-ai')}
+        className="bg-gradient-to-r from-[#0d631b] via-[#166527] to-[#1e7e34] rounded-2xl p-3.5 text-white shadow-sm border border-[#c9e7ca]/30 flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition-all active:scale-98 group"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl overflow-hidden ring-2 ring-white/30 group-hover:scale-105 transition-transform flex-shrink-0 bg-[#c9e7ca]">
+            <img
+              src={PAK_IMRON_PHOTO}
+              alt="Pak Imron"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <h3 className="font-heading font-bold text-xs sm:text-sm text-white">
+                Tanya Pak Imron (Pakar Sampah)
+              </h3>
+              <span className="bg-[#c9e7ca] text-[#07200e] text-[9px] font-black px-1.5 py-0.2 rounded-full">
+                AI Live
+              </span>
+            </div>
+            <p className="text-[11px] text-white/90 leading-tight mt-0.5">
+              Tanyakan waktu urai plastik, kaca, atau tips pemilahan
+            </p>
+          </div>
+        </div>
+
+        <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#0d631b] transition-colors flex-shrink-0">
+          <ArrowRight className="w-3.5 h-3.5" />
+        </div>
       </section>
 
       {/* 1. Belajar Memilah Sampah */}

@@ -12,8 +12,11 @@ import { JadwalScreen } from './components/screens/JadwalScreen';
 import { PoinSaldoScreen } from './components/screens/PoinSaldoScreen';
 import { RiwayatScreen } from './components/screens/RiwayatScreen';
 import { ProfilScreen } from './components/screens/ProfilScreen';
+import { ChatImronScreen } from './components/screens/ChatImronScreen';
 import { AppView, UserProfile, TransactionItem, WasteCategoryType } from './types';
 import { INITIAL_USER_PROFILE, INITIAL_TRANSACTIONS } from './data/mockData';
+import { Sparkles } from 'lucide-react';
+import { PAK_IMRON_PHOTO } from './assets/imronAvatar';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppView>('splash');
@@ -194,7 +197,39 @@ export default function App() {
             onNavigate={setCurrentView}
           />
         )}
+
+        {currentView === 'chat-ai' && (
+          <ChatImronScreen onNavigate={setCurrentView} />
+        )}
       </main>
+
+      {/* Floating Quick Imron AI Button (visible on screens other than chat-ai & auth) */}
+      {!isAuthOrIntro && currentView !== 'chat-ai' && (
+        <button
+          onClick={() => setCurrentView('chat-ai')}
+          className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 bg-gradient-to-tr from-[#0d631b] to-[#166527] text-white p-1.5 sm:pr-4 sm:pl-1.5 rounded-full shadow-[0_6px_20px_rgba(13,99,27,0.35)] hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer ring-2 ring-white/90 group"
+          title="Tanya Pak Imron AI"
+        >
+          <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#c9e7ca] bg-white flex-shrink-0">
+            <img
+              src={PAK_IMRON_PHOTO}
+              alt="Pak Imron"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+            />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#0d631b] border border-white rounded-full"></span>
+          </div>
+          <div className="hidden sm:flex flex-col text-left">
+            <span className="font-bold text-xs leading-tight tracking-wide text-white">
+              Tanya Pak Imron
+            </span>
+            <span className="text-[10px] text-[#c9e7ca] font-medium leading-tight flex items-center gap-1">
+              <Sparkles className="w-2.5 h-2.5" />
+              Pakar AI
+            </span>
+          </div>
+        </button>
+      )}
 
       {/* 3. Bottom Navigation Bar for Mobile */}
       {!isAuthOrIntro && (
