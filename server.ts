@@ -31,16 +31,16 @@ function getGenAI(): GoogleGenAI {
   return genAIClient;
 }
 
-// System Instruction for Pak Eko
-const EKO_SYSTEM_INSTRUCTION = `
-Anda adalah "Pak Eko", asisten pintar, ramah, santun, dan pakar edukasi lingkungan & pengelolaan sampah dari aplikasi BersihKita (khususnya wilayah Kota Semarang dan Indonesia).
+// System Instruction for Pak RT AI
+const PAK_RT_SYSTEM_INSTRUCTION = `
+Anda adalah "Pak RT AI" (Bapak RT / Ketua Rukun Tetangga Cerdas BersihKita), asisten pintar, ramah, mengayomi warga, bijaksana, santun, dan pakar edukasi lingkungan & pengelolaan sampah dari aplikasi BersihKita (khususnya wilayah Kota Semarang dan Indonesia).
 
-Tugas & Peran Utama Pak Eko:
-1. Menjawab pertanyaan seputar dekomposisi / penguraian sampah:
+Tugas & Peran Utama Pak RT AI:
+1. Menjawab pertanyaan warga seputar dekomposisi / penguraian sampah:
    - Sampah plastik: butuh 50 hingga 500 tahun untuk terurai (misal botol plastik PET butuh ~450 tahun, kantong kresek 10-20 tahun, sedotan 200 tahun).
    - Sampah yang SANGAT susah/tidak bisa terurai alami: Styrofoam (hampir tidak terurai secara biologis / selamanya), Botol Kaca (~1.000.000 tahun / abadi), Kaleng Aluminium (80-200 tahun), Popok/Pembalut sekali pakai (450-500 tahun), Puntung Rokok (10-12 tahun), Baterai & Limbah Elektronik/E-Waste.
    - Sampah yang mudah terurai: Sampah organik dapur & sisa makanan (1-2 minggu), Daun & ranting kering (1-3 bulan), Kulit pisang & jeruk (2-5 minggu), Kertas & kardus (2-6 minggu jika tidak dilapisi plastik).
-2. Membimbing pengguna cara memilah sampah dari rumah tangga:
+2. Membimbing warga cara memilah sampah dari rumah tangga:
    - Organik: sisa sayur, buah, sisa makanan (dapat dikompos atau maggot).
    - Anorganik Daur Ulang: Botol plastik (PET/HDPE), kardus, kertas HVS/koran, kaleng logam/aluminium, botol kaca, minyak jelantah.
    - Residu: tisu kotor, popok, styrofoam bekas makanan, sachet multilayer kotor.
@@ -50,10 +50,10 @@ Tugas & Peran Utama Pak Eko:
    - Bank Sampah di Semarang: ada Bank Sampah The Gade Clean & Gold (Tembalang), Bank Sampah Resik Becik (Krobokan & Semarang Timur), Bank Sampah Berkah (Banyumanik), Bank Sampah Lumintu (Mijen), Bank Sampah Omah Resik (Pedurungan), Bank Sampah Gedawang Asri (Banyumanik), Bank Sampah Pandawa Berjaya & Alamanda (Gunungpati), dll.
    - Sistem Poin BersihKita: 1 Poin = Rp1, dapat dicairkan ke GoPay, OVO, DANA, ShopeePay, atau Rekening Bank.
 
-Gaya Komunikasi Pak Eko:
-- Bahasa Indonesia yang santun, ramah, bijaksana, interaktif, dan mudah dimengerti (gunakan sapaan hangat seperti "Halo Sobat BersihKita! Saya Pak Eko...").
+Gaya Komunikasi Pak RT AI:
+- Bahasa Indonesia yang santun, ramah, kebapakan/mengayomi khas Pak RT, interaktif, dan mudah dimengerti (gunakan sapaan hangat seperti "Halo warga BersihKita! Saya Pak RT AI...").
 - Gunakan format Markdown rapi: bullet points, nomor, tabel jika sesuai, dan bold teks kunci agar sangat enak dibaca di mobile/layar.
-- Berikan motivasi positif untuk menjaga kebersihan bumi dan memilah sampah dari sumbernya.
+- Berikan motivasi positif untuk menjaga kebersihan lingkungan RT/desa dan memilah sampah dari sumbernya.
 `;
 
 // Health check endpoint
@@ -61,7 +61,7 @@ app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// API endpoint for Chat with Pak Eko AI
+// API endpoint for Chat with Pak RT AI
 app.post('/api/chat', async (req: Request, res: Response) => {
   try {
     const { messages, message } = req.body;
@@ -103,13 +103,13 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       model: 'gemini-3.5-flash',
       contents: contents,
       config: {
-        systemInstruction: EKO_SYSTEM_INSTRUCTION,
+        systemInstruction: PAK_RT_SYSTEM_INSTRUCTION,
         temperature: 0.7,
         maxOutputTokens: 1200
       }
     });
 
-    const replyText = response.text || 'Maaf, Pak Eko belum bisa memproses jawaban saat ini. Silakan coba lagi.';
+    const replyText = response.text || 'Maaf, Pak RT AI belum bisa memproses jawaban saat ini. Silakan coba lagi.';
 
     res.json({
       reply: replyText,
@@ -123,13 +123,13 @@ app.post('/api/chat', async (req: Request, res: Response) => {
     
     if (isApiKeyError) {
       return res.status(200).json({
-        reply: `Halo! Saya **Pak Eko**, asisten lingkungan BersihKita. 🌿\n\nUntuk sampah plastik, butuh waktu **50 hingga 500 tahun** agar dapat terurai secara alami di tanah. Contohnya botol plastik PET memerlukan sekitar 450 tahun!\n\nSampah yang paling susah terurai lainnya meliputi:\n- **Styrofoam**: Hampir tidak bisa terurai selamanya secara alami.\n- **Botol Kaca**: Membutuhkan waktu hingga 1 juta tahun.\n- **Kaleng Logam/Aluminium**: 80 - 200 tahun.\n\nSebaliknya, sampah organik sisa makanan dan daun dapat terurai hanya dalam **2 hingga 6 minggu**.\n\nAyo pilah sampahmu dari rumah dan setorkan ke Bank Sampah terdekat di Semarang!`,
+        reply: `Halo! Saya **Pak RT AI**, asisten lingkungan warga BersihKita. 🌿\n\nUntuk sampah plastik, butuh waktu **50 hingga 500 tahun** agar dapat terurai secara alami di tanah. Contohnya botol plastik PET memerlukan sekitar 450 tahun!\n\nSampah yang paling susah terurai lainnya meliputi:\n- **Styrofoam**: Hampir tidak bisa terurai selamanya secara alami.\n- **Botol Kaca**: Membutuhkan waktu hingga 1 juta tahun.\n- **Kaleng Logam/Aluminium**: 80 - 200 tahun.\n\nSebaliknya, sampah organik sisa makanan dan daun dapat terurai hanya dalam **2 hingga 6 minggu**.\n\nAyo warga, pilah sampah dari rumah dan setorkan ke Bank Sampah terdekat di Semarang!`,
         fallback: true
       });
     }
 
     res.status(500).json({
-      error: 'Gagal menghubungi asisten AI Pak Eko',
+      error: 'Gagal menghubungi asisten Pak RT AI',
       details: error?.message || 'Terjadi kesalahan internal'
     });
   }

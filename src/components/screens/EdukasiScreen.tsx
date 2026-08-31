@@ -69,7 +69,7 @@ export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor, onNa
         </p>
       </section>
 
-      {/* AI Pak Eko Consultation Card */}
+      {/* AI Pak RT Consultation Card */}
       <section 
         onClick={() => onNavigate('chat-ai')}
         className="bg-gradient-to-r from-[#0d631b] via-[#166527] to-[#1e7e34] rounded-2xl p-3.5 text-white shadow-sm border border-[#c9e7ca]/30 flex items-center justify-between gap-3 cursor-pointer hover:shadow-md transition-all active:scale-98 group"
@@ -78,7 +78,7 @@ export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor, onNa
           <div className="w-11 h-11 rounded-xl overflow-hidden ring-2 ring-white/30 group-hover:scale-105 transition-transform flex-shrink-0 bg-[#c9e7ca]">
             <img
               src={PAK_IMRON_PHOTO}
-              alt="Pak Eko"
+              alt="Pak RT AI"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -86,7 +86,7 @@ export const EdukasiScreen: React.FC<EdukasiScreenProps> = ({ onStartSetor, onNa
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="font-heading font-bold text-xs sm:text-sm text-white">
-                Tanya Pak Eko (Pakar Sampah)
+                Tanya Pak RT AI (Pakar Sampah Warga)
               </h3>
               <span className="bg-[#c9e7ca] text-[#07200e] text-[9px] font-black px-1.5 py-0.2 rounded-full">
                 AI Live

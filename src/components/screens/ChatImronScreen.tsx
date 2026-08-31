@@ -28,10 +28,10 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-welcome-1',
     role: 'model',
-    text: `Halo! Saya **Pak Eko**, asisten AI edukasi lingkungan & daur ulang BersihKita. 🌿\n\nKamu bisa tanya apa saja seputar:\n- ⏳ **Waktu Penguraian**: Berapa lama sampah plastik, kaca, atau styrofoam terurai?\n- 🔍 **Pilah Sampah**: Sampah mana yang susah terurai vs mudah terurai?\n- ♻️ **Daur Ulang**: Cara membersihkan sampah plastik agar dapat poin tinggi.\n- 📍 **Bank Sampah Semarang**: Rekomendasi titik bank sampah dan jenis yang diterima.\n\nAda yang ingin kamu tanyakan hari ini?`,
+    text: `Halo warga! Saya **Pak RT AI**, asisten cerdas edukasi lingkungan & pengelolaan sampah BersihKita. 🌿\n\nBapak/Ibu dan rekan warga bisa tanya apa saja seputar:\n- ⏳ **Waktu Penguraian**: Berapa lama sampah plastik, kaca, atau styrofoam terurai?\n- 🔍 **Pilah Sampah**: Sampah mana yang susah terurai vs mudah terurai?\n- ♻️ **Daur Ulang**: Cara membersihkan sampah plastik agar dapat poin tinggi.\n- 📍 **Bank Sampah Semarang**: Rekomendasi titik bank sampah dan jenis yang diterima.\n\nAda yang ingin ditanyakan atau dikonsultasikan hari ini?`,
     timestamp: 'Baru saja'
   }
-];
+ ];
 
 const SUGGESTED_QUESTIONS = [
   'Berapa lama sampah plastik terurai?',
@@ -45,7 +45,7 @@ const SUGGESTED_QUESTIONS = [
 
 export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) => {
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
-    const saved = localStorage.getItem('bersihkita_eko_chat') || localStorage.getItem('bersihkita_imron_chat');
+    const saved = localStorage.getItem('bersihkita_pakrt_chat') || localStorage.getItem('bersihkita_eko_chat') || localStorage.getItem('bersihkita_imron_chat');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -67,7 +67,7 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
 
   // Save chat to localStorage
   useEffect(() => {
-    localStorage.setItem('bersihkita_eko_chat', JSON.stringify(messages));
+    localStorage.setItem('bersihkita_pakrt_chat', JSON.stringify(messages));
   }, [messages]);
 
   // Scroll to bottom on new message
@@ -119,11 +119,11 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
       }
 
       const data = await res.json();
-      const botReply = data.reply || 'Maaf, Pak Eko belum bisa memproses jawaban saat ini.';
+      const botReply = data.reply || 'Maaf, Pak RT AI belum bisa memproses jawaban saat ini.';
 
       const botTimestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       const newBotMsg: ChatMessage = {
-        id: `eko-${Date.now()}`,
+        id: `pakrt-${Date.now()}`,
         role: 'model',
         text: botReply,
         timestamp: botTimestamp
@@ -133,9 +133,9 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
     } catch (error) {
       console.error('Error fetching chat response:', error);
       const errorMsg: ChatMessage = {
-        id: `eko-err-${Date.now()}`,
+        id: `pakrt-err-${Date.now()}`,
         role: 'model',
-        text: `Mohon maaf, terjadi kendala saat menghubungkan ke asisten Pak Eko. \n\n**Info Cepat Dekomposisi:**\n- **Sampah Plastik**: 50 - 500 tahun\n- **Styrofoam**: Tidak dapat terurai secara alami\n- **Botol Kaca**: 1.000.000 tahun\n- **Kertas & Organik**: 2 - 6 minggu\n\nSilakan coba tanyakan kembali beberapa saat lagi!`,
+        text: `Mohon maaf, terjadi kendala saat menghubungkan ke asisten Pak RT AI. \n\n**Info Cepat Dekomposisi:**\n- **Sampah Plastik**: 50 - 500 tahun\n- **Styrofoam**: Tidak dapat terurai secara alami\n- **Botol Kaca**: 1.000.000 tahun\n- **Kertas & Organik**: 2 - 6 minggu\n\nSilakan coba tanyakan kembali beberapa saat lagi!`,
         timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -146,8 +146,9 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
   };
 
   const handleClearChat = () => {
-    if (window.confirm('Hapus riwayat percakapan dengan Pak Eko?')) {
+    if (window.confirm('Hapus riwayat percakapan dengan Pak RT AI?')) {
       setMessages(INITIAL_MESSAGES);
+      localStorage.removeItem('bersihkita_pakrt_chat');
       localStorage.removeItem('bersihkita_eko_chat');
       localStorage.removeItem('bersihkita_imron_chat');
     }
@@ -172,12 +173,12 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
             <ArrowLeft className="w-5 h-5" />
           </button>
 
-          {/* Pak Eko Avatar & Title */}
+          {/* Pak RT Avatar & Title */}
           <div className="relative">
             <div className="w-12 h-12 rounded-full overflow-hidden shadow-sm ring-2 ring-[#c9e7ca] bg-[#e2ece2] flex-shrink-0">
               <img
                 src={PAK_IMRON_PHOTO}
-                alt="Pak Eko AI"
+                alt="Pak RT AI"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
@@ -188,16 +189,16 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-heading font-extrabold text-base sm:text-lg text-[#1b1c1c]">
-                Pak Eko (AI)
+                Pak RT AI
               </h2>
               <span className="bg-[#c9e7ca] text-[#07200e] text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                 <Sparkles className="w-2.5 h-2.5" />
-                Pakar Lingkungan
+                Ketua RT Cerdas
               </span>
             </div>
             <p className="text-xs text-[#707a6c] flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0d631b]"></span>
-              Siap konsultasi penguraian & pemilahan sampah
+              Konsultasi penguraian & pemilahan sampah warga
             </p>
           </div>
         </div>
@@ -234,7 +235,7 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
                 <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#c9e7ca] bg-[#e2ece2] flex-shrink-0 mt-1 shadow-xs">
                   <img
                     src={PAK_IMRON_PHOTO}
-                    alt="Pak Eko"
+                    alt="Pak RT"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -253,7 +254,7 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
                   <div className="flex items-center justify-between mb-1.5 pb-1.5 border-b border-[#e2ece2]">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#0d631b]">
                       <Leaf className="w-3.5 h-3.5" />
-                      <span>Pak Eko</span>
+                      <span>Pak RT AI</span>
                     </div>
 
                     <button
@@ -324,13 +325,13 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
             <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#c9e7ca] bg-[#e2ece2] flex-shrink-0 shadow-xs">
               <img
                 src={PAK_IMRON_PHOTO}
-                alt="Pak Eko"
+                alt="Pak RT"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover animate-pulse"
               />
             </div>
             <div className="bg-[#f6f9f6] border border-[#e2ece2] rounded-2xl rounded-bl-xs px-4 py-3 text-xs text-[#707a6c] flex items-center gap-2">
-              <span className="font-medium">Pak Eko sedang merangkum jawaban...</span>
+              <span className="font-medium">Pak RT sedang merangkum jawaban untuk warga...</span>
               <div className="flex gap-1">
                 <span className="w-1.5 h-1.5 bg-[#0d631b] rounded-full animate-bounce"></span>
                 <span className="w-1.5 h-1.5 bg-[#0d631b] rounded-full animate-bounce [animation-delay:0.2s]"></span>
@@ -374,7 +375,7 @@ export const ChatImronScreen: React.FC<ChatImronScreenProps> = ({ onNavigate }) 
           type="text"
           value={inputMessage}
           onChange={(e) => setInputMessage(e.target.value)}
-          placeholder="Tanya Pak Eko seputar penguraian atau pemilahan sampah..."
+          placeholder="Tanya Pak RT AI seputar penguraian atau pemilahan sampah..."
           disabled={isLoading}
           className="flex-1 bg-transparent px-3 py-2 text-sm text-[#1b1c1c] placeholder:text-[#707a6c] outline-none disabled:opacity-60"
         />

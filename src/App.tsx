@@ -203,17 +203,17 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Quick Pak Eko AI Button (visible on screens other than chat-ai & auth) */}
+      {/* Floating Quick Pak RT AI Button (visible on screens other than chat-ai & auth) */}
       {!isAuthOrIntro && currentView !== 'chat-ai' && (
         <button
           onClick={() => setCurrentView('chat-ai')}
           className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 bg-gradient-to-tr from-[#0d631b] to-[#166527] text-white p-1.5 sm:pr-4 sm:pl-1.5 rounded-full shadow-[0_6px_20px_rgba(13,99,27,0.35)] hover:shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer ring-2 ring-white/90 group"
-          title="Tanya Pak Eko AI"
+          title="Tanya Pak RT AI"
         >
           <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#c9e7ca] bg-white flex-shrink-0">
             <img
               src={PAK_IMRON_PHOTO}
-              alt="Pak Eko"
+              alt="Pak RT"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform"
             />
@@ -221,11 +221,11 @@ export default function App() {
           </div>
           <div className="hidden sm:flex flex-col text-left">
             <span className="font-bold text-xs leading-tight tracking-wide text-white">
-              Tanya Pak Eko
+              Tanya Pak RT AI
             </span>
             <span className="text-[10px] text-[#c9e7ca] font-medium leading-tight flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
-              Pakar AI
+              Pakar RT
             </span>
           </div>
         </button>
