@@ -6,14 +6,13 @@ import {
   GraduationCap, 
   Trash2, 
   Coins, 
-  Sparkles, 
   TreePine, 
-  ArrowUpRight, 
   Info,
-  ArrowRight,
   Package,
-  FileText,
-  Banknote
+  RotateCw,
+  Star,
+  Wallet,
+  FileText
 } from 'lucide-react';
 import { AppView, UserProfile, TransactionItem } from '../../types';
 
@@ -33,146 +32,146 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const quickActions = [
     {
       id: 'bank-sampah',
-      title: 'Bank Sampah',
-      icon: <Landmark className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      title: 'Bank\nSampah',
+      icon: <Landmark className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('bank-sampah')
     },
     {
       id: 'jadwal',
-      title: 'Jadwal Angkut',
-      icon: <Calendar className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      title: 'Jadwal\nAngkut',
+      icon: <Calendar className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('jadwal')
     },
     {
       id: 'pilihan',
-      title: 'Pilihan Sampah',
-      icon: <Layers className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      title: 'Pilihan\nSampah',
+      icon: <Layers className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('edukasi')
     },
     {
       id: 'edukasi',
       title: 'Edukasi',
-      icon: <GraduationCap className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      icon: <GraduationCap className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('edukasi')
     },
     {
       id: 'tempat-sampah',
-      title: 'Tempat Sampah',
-      icon: <Trash2 className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      title: 'Tempat\nSampah',
+      icon: <Trash2 className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('bank-sampah')
     },
     {
       id: 'poin-saldo',
       title: 'Poin & Saldo',
-      icon: <Coins className="w-6 h-6 text-[#40493d] group-hover:text-[#0d631b]" />,
+      icon: <Coins className="w-6 h-6 text-[#40493d]" />,
       action: () => onNavigate('poin-saldo')
     }
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-24 md:pb-12 pt-2 sm:pt-4">
-      {/* 1. Main Balance Card */}
-      <section className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#127f26] via-[#0d631b] to-[#004d13] text-white shadow-[0_12px_36px_rgba(13,99,27,0.18)] relative overflow-hidden">
-        {/* Soft decorative ambient circles */}
-        <div className="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -left-12 -bottom-12 w-40 h-40 bg-[#88d982]/20 rounded-full blur-xl pointer-events-none" />
+    <div className="max-w-md md:max-w-xl mx-auto space-y-4 pb-24 md:pb-12 pt-1">
+      {/* 1. Main Balance Card (Dark Green) as shown in Dashboard Screen.png */}
+      <section className="rounded-3xl p-6 bg-[#166527] text-white shadow-[0_8px_24px_rgba(22,101,39,0.2)] relative overflow-hidden">
+        <div className="flex justify-between items-start mb-1">
+          <span className="text-xs font-semibold text-white/90">
+            Poin Saya
+          </span>
 
-        <div className="relative z-10 flex flex-col gap-6">
-          <div className="flex justify-between items-start">
-            <div>
-              <span className="text-xs font-semibold text-[#caffc2] uppercase tracking-wider block mb-1">
-                Poin Saya
-              </span>
-              <div className="flex items-baseline gap-2">
-                <span className="font-heading font-black text-3xl sm:text-4xl tracking-tight">
-                  {user.points.toLocaleString('id-ID')}
-                </span>
-                <span className="text-lg text-white/80 font-medium">Poin</span>
-              </div>
-              <p className="text-xs sm:text-sm text-[#cbffc2] mt-1 font-medium">
-                Setara dengan Rp{user.points.toLocaleString('id-ID')}
-              </p>
-            </div>
-
-            {/* Badge: 1 Poin = Rp1 */}
-            <div className="bg-white/15 backdrop-blur-md rounded-full px-3 py-1 flex items-center gap-1.5 border border-white/20 text-xs text-white">
-              <Info className="w-3.5 h-3.5 text-[#cbffc2]" />
-              <span className="font-semibold text-[11px]">1 Poin = Rp1</span>
-            </div>
+          {/* Badge: 1 Poin = Rp1 */}
+          <div className="bg-white/20 backdrop-blur-sm rounded-full px-3 py-0.5 flex items-center gap-1 text-[11px] font-medium text-white">
+            <Info className="w-3 h-3 text-white" />
+            <span>1 Poin = Rp1</span>
           </div>
+        </div>
 
-          {/* Actions on Balance Card */}
-          <div className="flex flex-wrap gap-3 items-center">
-            <button
-              onClick={onOpenWithdraw}
-              className="bg-white text-[#0d631b] hover:bg-[#f6f3f2] font-bold text-xs sm:text-sm py-2.5 px-6 rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer flex items-center gap-1.5"
-            >
-              <Sparkles className="w-4 h-4 text-[#0d631b]" />
-              <span>Cairkan Poin</span>
-            </button>
-            <button
-              onClick={() => onNavigate('poin-saldo')}
-              className="text-white/90 hover:text-white text-xs sm:text-sm font-medium underline underline-offset-4 py-2 px-3 transition-colors cursor-pointer"
-            >
-              Lihat Detail Saldo
-            </button>
-          </div>
+        {/* Big Balance Number */}
+        <div className="flex items-baseline gap-1.5 my-1">
+          <span className="font-heading font-extrabold text-3xl sm:text-4xl tracking-tight">
+            {user.points.toLocaleString('id-ID')}
+          </span>
+          <span className="text-xl font-bold text-white">Poin</span>
+        </div>
+
+        <p className="text-xs text-white/80 font-normal mb-5">
+          Setara dengan Rp{user.points.toLocaleString('id-ID')}
+        </p>
+
+        {/* Action Buttons */}
+        <div className="flex items-center gap-4">
+          <button
+            onClick={onOpenWithdraw}
+            className="bg-white text-[#166527] hover:bg-gray-100 font-bold text-xs py-2.5 px-5 rounded-full transition-all shadow-xs active:scale-95 cursor-pointer"
+          >
+            Cairkan Poin
+          </button>
+          <button
+            onClick={() => onNavigate('poin-saldo')}
+            className="text-white hover:text-white/80 text-xs font-medium underline underline-offset-2 transition-colors cursor-pointer"
+          >
+            Lihat Detail Saldo
+          </button>
         </div>
       </section>
 
-      {/* 2. Stats Bento Grid */}
-      <section className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-        <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#e5e2e1] flex flex-col justify-between">
-          <div className="w-9 h-9 rounded-full bg-[#c9e7ca] flex items-center justify-center mb-3">
-            <Package className="w-5 h-5 text-[#0d631b]" />
+      {/* 2. Stats 3-Card Layout matching Dashboard Screen.png */}
+      <section className="space-y-2.5">
+        {/* Row 1: 2 Cards */}
+        <div className="grid grid-cols-2 gap-2.5">
+          {/* Card 1: Sampah Disetorkan */}
+          <div className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#e5e2e1]/80 flex flex-col justify-between">
+            <div className="w-8 h-8 rounded-full bg-[#dcfce7] flex items-center justify-center mb-2.5 text-[#166527]">
+              <RotateCw className="w-4 h-4" />
+            </div>
+            <div>
+              <p className="text-[11px] text-[#707a6c] font-medium leading-tight">Sampah Disetorkan</p>
+              <p className="font-heading font-extrabold text-lg text-[#1b1c1c] mt-0.5">
+                {user.totalWeightKg.toLocaleString('id-ID', { minimumFractionDigits: 1 })}{' '}
+                <span className="text-xs font-medium text-[#707a6c]">kg</span>
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs text-[#707a6c] font-medium leading-tight">Sampah Disetorkan</p>
-            <p className="font-heading font-extrabold text-xl text-[#1b1c1c] mt-1">
-              {user.totalWeightKg.toLocaleString('id-ID', { minimumFractionDigits: 1 })}{' '}
-              <span className="text-xs font-normal text-[#707a6c]">kg</span>
-            </p>
+
+          {/* Card 2: Poin Diperoleh */}
+          <div className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#e5e2e1]/80 flex flex-col justify-between">
+            <div className="w-8 h-8 rounded-full bg-[#dcfce7] flex items-center justify-center mb-2.5 text-[#166527]">
+              <Star className="w-4 h-4 fill-[#166527]" />
+            </div>
+            <div>
+              <p className="text-[11px] text-[#707a6c] font-medium leading-tight">Poin Diperoleh</p>
+              <p className="font-heading font-extrabold text-lg text-[#1b1c1c] mt-0.5">
+                {user.totalPointsEarned.toLocaleString('id-ID')}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#e5e2e1] flex flex-col justify-between">
-          <div className="w-9 h-9 rounded-full bg-[#94f990]/30 flex items-center justify-center mb-3">
-            <Coins className="w-5 h-5 text-[#006419]" />
+        {/* Row 2: 1 Wide Card for Uang Dicairkan */}
+        <div className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#e5e2e1]/80 flex flex-col justify-between">
+          <div className="w-8 h-8 rounded-full bg-[#dcfce7] flex items-center justify-center mb-2.5 text-[#166527]">
+            <Wallet className="w-4 h-4" />
           </div>
           <div>
-            <p className="text-xs text-[#707a6c] font-medium leading-tight">Poin Diperoleh</p>
-            <p className="font-heading font-extrabold text-xl text-[#1b1c1c] mt-1">
-              {user.totalPointsEarned.toLocaleString('id-ID')}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#e5e2e1] flex flex-col justify-between col-span-2 md:col-span-1">
-          <div className="w-9 h-9 rounded-full bg-[#2e7d32]/15 flex items-center justify-center mb-3">
-            <Banknote className="w-5 h-5 text-[#2e7d32]" />
-          </div>
-          <div>
-            <p className="text-xs text-[#707a6c] font-medium leading-tight">Uang Dicairkan</p>
-            <p className="font-heading font-extrabold text-xl text-[#1b1c1c] mt-1">
+            <p className="text-[11px] text-[#707a6c] font-medium leading-tight">Uang Dicairkan</p>
+            <p className="font-heading font-extrabold text-lg text-[#1b1c1c] mt-0.5">
               Rp{user.totalPointsWithdrawn.toLocaleString('id-ID')}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 3. Quick Action Grid (6 Icons) */}
-      <section className="bg-white rounded-2xl p-4 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#e5e2e1]">
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
+      {/* 3. Quick Action 6-Icon Grid (2 rows x 3 cols) */}
+      <section className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#e5e2e1]/80">
+        <div className="grid grid-cols-3 gap-y-4 gap-x-2">
           {quickActions.map((item) => (
             <button
               key={item.id}
               onClick={item.action}
-              className="flex flex-col items-center gap-2 p-2.5 rounded-xl hover:bg-[#f6f3f2] transition-all group cursor-pointer active:scale-95"
+              className="flex flex-col items-center gap-1.5 p-1 rounded-xl hover:bg-gray-50 transition-all cursor-pointer active:scale-95 text-center"
             >
-              <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#f0eded] group-hover:bg-[#c9e7ca] flex items-center justify-center transition-colors shadow-xs">
+              <div className="w-13 h-13 rounded-full bg-[#ecebe9] flex items-center justify-center text-[#40493d] shadow-2xs">
                 {item.icon}
               </div>
-              <span className="text-xs font-semibold text-[#1b1c1c] text-center leading-tight">
+              <span className="text-[11px] font-bold text-[#1b1c1c] leading-tight whitespace-pre-line">
                 {item.title}
               </span>
             </button>
@@ -181,75 +180,99 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </section>
 
       {/* 4. Environmental Impact Banner */}
-      <section className="bg-[#c9e7ca]/40 rounded-2xl p-4 sm:p-5 flex items-center gap-4 border border-[#c9e7ca] shadow-xs">
-        <div className="w-11 h-11 rounded-full bg-[#2e7d32] flex items-center justify-center flex-shrink-0 text-white shadow-xs">
-          <TreePine className="w-6 h-6" />
+      <section className="bg-[#e9f7ea] rounded-2xl p-4 flex items-center gap-3.5 border border-[#d1f0d3]">
+        <div className="w-9 h-9 rounded-full bg-[#c9e7ca] flex items-center justify-center flex-shrink-0 text-[#166527]">
+          <TreePine className="w-5 h-5" />
         </div>
-        <p className="text-xs sm:text-sm text-[#1b1c1c] leading-relaxed">
-          Kamu telah membantu mengelola <span className="font-bold text-[#0d631b]">12,5 kg</span> sampah bulan ini. Terus tingkatkan untuk lingkungan yang lebih asri!
+        <p className="text-xs text-[#2b312a] leading-relaxed">
+          Kamu telah membantu mengelola <span className="font-bold text-[#166527]">12,5 kg</span> sampah bulan ini. Terus tingkatkan!
         </p>
       </section>
 
-      {/* 5. Riwayat Terakhir (Recent Activity) */}
-      <section className="space-y-3">
-        <div className="flex justify-between items-center px-1">
-          <h3 className="font-heading font-extrabold text-lg text-[#1b1c1c]">
-            Riwayat Terakhir
-          </h3>
-          <button
-            onClick={() => onNavigate('riwayat')}
-            className="text-xs font-bold text-[#0d631b] hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>Semua</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+      {/* 5. Riwayat Terakhir */}
+      <section className="space-y-2.5 pt-1">
+        <h3 className="font-heading font-extrabold text-base text-[#1b1c1c] px-1">
+          Riwayat Terakhir
+        </h3>
 
-        <div className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-[#e5e2e1] divide-y divide-[#f0eded] overflow-hidden">
-          {transactions.slice(0, 3).map((tx) => (
-            <div
-              key={tx.id}
-              className="p-4 flex items-center justify-between hover:bg-[#fcf9f8] transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  tx.points > 0 ? 'bg-[#c9e7ca] text-[#0d631b]' : 'bg-[#ffdad6] text-[#ba1a1a]'
-                }`}>
-                  {tx.type === 'setor' ? (
-                    <Package className="w-5 h-5" />
-                  ) : tx.type === 'pencairan' ? (
-                    <Banknote className="w-5 h-5" />
-                  ) : (
-                    <FileText className="w-5 h-5" />
-                  )}
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-semibold text-[#1b1c1c]">
-                    {tx.title}
-                  </h4>
-                  <p className="text-[11px] text-[#707a6c]">
-                    {tx.weightKg ? `${tx.weightKg} kg • ` : ''}{tx.date}
-                  </p>
-                </div>
+        <div className="bg-white rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#e5e2e1]/80 divide-y divide-gray-100 overflow-hidden">
+          {/* Static exact list matching Dashboard Screen.png */}
+          <div className="p-3.5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 flex-shrink-0">
+                <Package className="w-4 h-4" />
               </div>
-
-              <div className="text-right">
-                <p className={`text-xs sm:text-sm font-bold ${
-                  tx.points > 0 ? 'text-[#0d631b]' : 'text-[#ba1a1a]'
-                }`}>
-                  {tx.points > 0 ? `+${tx.points.toLocaleString('id-ID')} Poin` : `${tx.points.toLocaleString('id-ID')} Poin`}
-                </p>
+              <div>
+                <h4 className="text-xs font-bold text-[#1b1c1c]">
+                  Setoran Plastik
+                </h4>
                 <p className="text-[11px] text-[#707a6c]">
-                  {tx.valueRp > 0 ? `Rp${tx.valueRp.toLocaleString('id-ID')}` : `-Rp${Math.abs(tx.valueRp).toLocaleString('id-ID')}`}
+                  2,5 kg • Hari ini
                 </p>
               </div>
             </div>
-          ))}
+            <div className="text-right">
+              <p className="text-xs font-bold text-[#166527]">
+                +150 Poin
+              </p>
+              <p className="text-[10px] text-[#707a6c]">
+                Rp150
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 flex-shrink-0">
+                <FileText className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-[#1b1c1c]">
+                  Setoran Kertas
+                </h4>
+                <p className="text-[11px] text-[#707a6c]">
+                  3 kg • Kemarin
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xs font-bold text-[#166527]">
+                +200 Poin
+              </p>
+              <p className="text-[10px] text-[#707a6c]">
+                Rp200
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 flex-shrink-0">
+                <RotateCw className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-[#1b1c1c]">
+                  Pencairan Poin
+                </h4>
+                <p className="text-[11px] text-[#707a6c]">
+                  Berhasil
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xs font-bold text-[#dc2626]">
+                -1.000 Poin
+              </p>
+              <p className="text-[10px] text-[#707a6c]">
+                -Rp1.000
+              </p>
+            </div>
+          </div>
         </div>
 
         <button
           onClick={() => onNavigate('riwayat')}
-          className="w-full py-3 bg-white border border-[#2e7d32] text-[#2e7d32] hover:bg-[#c9e7ca]/20 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-xs cursor-pointer text-center active:scale-98"
+          className="w-full py-3 bg-white border border-[#2e7d32] text-[#2e7d32] hover:bg-[#c9e7ca]/20 font-bold text-xs rounded-xl transition-all cursor-pointer text-center active:scale-98"
         >
           Lihat Semua Riwayat
         </button>

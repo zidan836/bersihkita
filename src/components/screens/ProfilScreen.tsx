@@ -12,7 +12,10 @@ import {
   X, 
   CheckCircle, 
   Award,
-  Sparkles
+  Sparkles,
+  Camera,
+  Upload,
+  Image as ImageIcon
 } from 'lucide-react';
 import { UserProfile, AppView } from '../../types';
 
@@ -22,6 +25,14 @@ interface ProfilScreenProps {
   onLogout: () => void;
   onNavigate: (view: AppView) => void;
 }
+
+const AVATAR_PRESETS = [
+  { id: 'p1', label: 'Default Photo', url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80' },
+  { id: 'p2', label: 'Photo 2', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80' },
+  { id: 'p3', label: 'Photo 3', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80' },
+  { id: 'p4', label: 'Photo 4', url: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=400&q=80' },
+  { id: 'p5', label: 'Photo 5', url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80' },
+];
 
 export const ProfilScreen: React.FC<ProfilScreenProps> = ({
   user,
@@ -39,11 +50,25 @@ export const ProfilScreen: React.FC<ProfilScreenProps> = ({
   const [email, setEmail] = useState(user.email);
   const [phone, setPhone] = useState(user.phone);
   const [address, setAddress] = useState(user.address);
+  const [avatar, setAvatar] = useState(user.avatar || '');
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    onUpdateUser({ name, email, phone });
+    onUpdateUser({ name, email, phone, avatar });
     setIsEditModalOpen(false);
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (typeof reader.result === 'string') {
+          setAvatar(reader.result);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSaveAddress = (e: React.FormEvent) => {
@@ -76,11 +101,11 @@ export const ProfilScreen: React.FC<ProfilScreenProps> = ({
       {/* User Header Profile Card */}
       <section className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-[#e5e2e1] flex flex-col sm:flex-row items-center gap-5 sm:gap-6 text-center sm:text-left">
         <div className="relative">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#c9e7ca] border-4 border-white shadow-md flex items-center justify-center text-3xl font-heading font-black text-[#0d631b] overflow-hidden">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#e8eaed] border-4 border-white shadow-md flex items-center justify-center text-3xl font-heading font-black text-[#5f6368] overflow-hidden">
             {user.avatar ? (
-              <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+              <img src={user.avatar} alt={user.name} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
             ) : (
-              <span>{user.name.charAt(0)}</span>
+              <span className="select-none">{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
             )}
           </div>
           <button
@@ -239,7 +264,59 @@ export const ProfilScreen: React.FC<ProfilScreenProps> = ({
               </button>
             </div>
 
-            <form onSubmit={handleSaveProfile} className="space-y-3.5">
+            <form onSubmit={handleSaveProfile} className="space-y-4">
+              {/* Photo Selector */}
+              <div>
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-2">Foto Profil</label>
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-full ring-2 ring-[#0d631b] overflow-hidden bg-[#e8eaed] flex-shrink-0 flex items-center justify-center text-[#5f6368] font-bold text-xl select-none">
+                    {avatar ? (
+                      <img src={avatar} alt="Preview" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                    ) : (
+                      <span>{name ? name.charAt(0).toUpperCase() : 'U'}</span>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      {/* Default Google-style Avatar button */}
+                      <button
+                        type="button"
+                        onClick={() => setAvatar('')}
+                        title="Gunakan Avatar Default Google (Abu-abu / Inisial)"
+                        className={`w-8 h-8 rounded-full border-2 bg-[#e8eaed] text-[#5f6368] font-bold text-xs flex items-center justify-center transition-all cursor-pointer ${
+                          !avatar ? 'border-[#0d631b] scale-110 shadow-xs ring-1 ring-[#0d631b]' : 'border-transparent opacity-70 hover:opacity-100'
+                        }`}
+                      >
+                        {name ? name.charAt(0).toUpperCase() : 'U'}
+                      </button>
+
+                      {AVATAR_PRESETS.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setAvatar(p.url)}
+                          className={`w-8 h-8 rounded-full overflow-hidden border-2 transition-all cursor-pointer ${
+                            avatar === p.url ? 'border-[#0d631b] scale-110 shadow-xs' : 'border-transparent opacity-70 hover:opacity-100'
+                          }`}
+                        >
+                          <img src={p.url} alt={p.label} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                    <label className="inline-flex items-center gap-1.5 text-xs text-[#0d631b] font-bold bg-[#c9e7ca]/50 hover:bg-[#c9e7ca] px-3 py-1.5 rounded-full cursor-pointer transition-colors">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Upload Foto Sendiri</span>
+                      <input 
+                        type="file" 
+                        accept="image/*" 
+                        onChange={handleFileUpload} 
+                        className="hidden" 
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-bold text-[#1b1c1c] mb-1">Nama Lengkap</label>
                 <input

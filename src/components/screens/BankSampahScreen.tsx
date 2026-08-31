@@ -12,10 +12,12 @@ import {
   X, 
   ArrowRight,
   ExternalLink,
-  ChevronDown
+  ChevronDown,
+  Layers
 } from 'lucide-react';
 import { BankSampah, AppView } from '../../types';
 import { INITIAL_BANK_SAMPAH } from '../../data/mockData';
+import { SemarangBankSampahMap } from '../SemarangBankSampahMap';
 
 interface BankSampahScreenProps {
   onSelectBankToDeposit: (bankName: string) => void;
@@ -29,7 +31,7 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'terdekat' | 'buka' | 'semua'>('terdekat');
   const [selectedWasteTag, setSelectedWasteTag] = useState<string>('Semua');
-  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'map'>('map');
   const [selectedBank, setSelectedBank] = useState<BankSampah | null>(null);
 
   // Filter banks
@@ -48,17 +50,51 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
     return matchesSearch && matchesFilter && matchesCategory;
   });
 
+  const getGoogleMapsDirUrl = (bank: BankSampah) => {
+    const lat = bank.lat || -7.05;
+    const lng = bank.lng || 110.42;
+    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_name=${encodeURIComponent(bank.name + ', Semarang')}`;
+  };
+
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-28 md:pb-12 pt-2 sm:pt-4">
       {/* Title & Search Bar */}
       <section className="space-y-4">
-        <div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1b1c1c]">
-            Cari Bank Sampah
-          </h2>
-          <p className="text-sm text-[#707a6c] mt-1">
-            Temukan lokasi bank sampah resmi terdekat untuk menyetor sampah daur ulang Anda.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#1b1c1c]">
+              Bank Sampah di Semarang
+            </h2>
+            <p className="text-sm text-[#707a6c] mt-1">
+              Temukan lokasi titik bank sampah terdekat di Kota Semarang dan dapatkan petunjuk rute Google Maps.
+            </p>
+          </div>
+
+          {/* Mode Switcher Tabs */}
+          <div className="flex items-center p-1 bg-[#f0eded] rounded-2xl w-fit self-start sm:self-auto border border-[#e5e2e1]">
+            <button
+              onClick={() => setViewMode('map')}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                viewMode === 'map'
+                  ? 'bg-white text-[#0d631b] shadow-sm'
+                  : 'text-[#707a6c] hover:text-[#1b1c1c]'
+              }`}
+            >
+              <Map className="w-4 h-4" />
+              <span>Peta Semarang</span>
+            </button>
+            <button
+              onClick={() => setViewMode('list')}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                viewMode === 'list'
+                  ? 'bg-white text-[#0d631b] shadow-sm'
+                  : 'text-[#707a6c] hover:text-[#1b1c1c]'
+              }`}
+            >
+              <List className="w-4 h-4" />
+              <span>Daftar ({filteredBanks.length})</span>
+            </button>
+          </div>
         </div>
 
         <div className="flex gap-3 items-center">
@@ -68,7 +104,7 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Ketik nama atau lokasi..."
+              placeholder="Cari nama bank sampah atau kecamatan (Banyumanik, Gunungpati, Candisari, dsb)..."
               className="w-full bg-white border border-[#e5e2e1] rounded-full py-3 pl-11 pr-4 text-sm text-[#1b1c1c] placeholder:text-[#707a6c] focus:border-[#0d631b] focus:ring-2 focus:ring-[#0d631b]/20 transition-all outline-none shadow-xs"
             />
             {searchQuery && (
@@ -80,19 +116,6 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
               </button>
             )}
           </div>
-
-          {/* Toggle Map / List View Button */}
-          <button
-            onClick={() => setViewMode(viewMode === 'list' ? 'map' : 'list')}
-            className={`p-3 rounded-full transition-all shadow-xs cursor-pointer ${
-              viewMode === 'map'
-                ? 'bg-[#0d631b] text-white shadow-md'
-                : 'bg-white text-[#40493d] hover:bg-[#f0eded] border border-[#e5e2e1]'
-            }`}
-            title={viewMode === 'list' ? 'Tampilkan Peta' : 'Tampilkan Daftar'}
-          >
-            {viewMode === 'list' ? <Map className="w-5 h-5" /> : <List className="w-5 h-5" />}
-          </button>
         </div>
       </section>
 
@@ -138,128 +161,116 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
           onChange={(e) => setSelectedWasteTag(e.target.value)}
           className="bg-white text-[#40493d] text-xs font-semibold px-3 py-2 rounded-full border border-[#e5e2e1] outline-none cursor-pointer"
         >
-          <option value="Semua">Jenis Sampah: Semua</option>
+          <option value="Semua">Semua Jenis Sampah</option>
           <option value="Plastik">Plastik</option>
           <option value="Kertas">Kertas</option>
           <option value="Logam">Logam</option>
           <option value="Kaca">Kaca</option>
           <option value="Organik">Organik</option>
+          <option value="Minyak Jelantah">Minyak Jelantah</option>
         </select>
       </section>
 
-      {/* VIEW: MAP VIEW */}
+      {/* VIEW: INTERACTIVE GOOGLE MAPS-LIKE VIEW */}
       {viewMode === 'map' && (
-        <section className="bg-white rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-[#e5e2e1] relative">
-          <div className="h-96 w-full bg-[#e8f5e9] relative flex items-center justify-center p-4">
-            {/* Stylized vector map background representation */}
-            <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#2e7d32_1px,transparent_1px)] [background-size:16px_16px]"></div>
-            
-            {/* Roads visualization lines */}
-            <div className="absolute w-full h-1 bg-[#c9e7ca] top-1/3 rotate-6"></div>
-            <div className="absolute w-full h-1 bg-[#c9e7ca] top-2/3 -rotate-3"></div>
-            <div className="absolute h-full w-1 bg-[#c9e7ca] left-1/2"></div>
-
-            {/* Interactive Pins */}
-            {filteredBanks.map((bank, index) => (
-              <button
-                key={bank.id}
-                onClick={() => setSelectedBank(bank)}
-                style={{
-                  top: `${25 + index * 20}%`,
-                  left: `${20 + index * 22}%`
-                }}
-                className="absolute z-10 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer"
-              >
-                <div className={`px-2.5 py-1 rounded-full text-[11px] font-bold shadow-md flex items-center gap-1 transition-transform group-hover:scale-110 ${
-                  bank.isOpen ? 'bg-[#0d631b] text-white ring-2 ring-white' : 'bg-[#707a6c] text-white'
-                }`}>
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{bank.name}</span>
-                </div>
-                <div className="w-2 h-2 bg-[#0d631b] rotate-45 -mt-1 shadow-xs"></div>
-              </button>
-            ))}
-
-            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-semibold text-[#1b1c1c] shadow-md border border-[#e5e2e1]">
-              🗺️ Menampilkan {filteredBanks.length} titik Bank Sampah
-            </div>
-          </div>
+        <section className="space-y-4">
+          <SemarangBankSampahMap
+            banks={filteredBanks}
+            selectedBank={selectedBank}
+            onSelectBank={setSelectedBank}
+            onSelectBankToDeposit={onSelectBankToDeposit}
+          />
         </section>
       )}
 
       {/* VIEW: LIST VIEW */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredBanks.map((bank) => (
-          <div
-            key={bank.id}
-            onClick={() => setSelectedBank(bank)}
-            className="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-[#e5e2e1] hover:shadow-md hover:border-[#0d631b]/40 transition-all cursor-pointer flex flex-col justify-between group active:scale-98"
-          >
-            <div>
-              {/* Header inside card */}
-              <div className="flex justify-between items-start mb-2.5">
-                <div>
-                  <h3 className="font-heading font-bold text-base text-[#1b1c1c] group-hover:text-[#0d631b] transition-colors line-clamp-1">
-                    {bank.name}
-                  </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-[#707a6c] mt-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#0d631b] flex-shrink-0" />
-                    <span>{bank.distance} • {bank.openingHours}</span>
+      {viewMode === 'list' && (
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredBanks.map((bank) => (
+            <div
+              key={bank.id}
+              onClick={() => setSelectedBank(bank)}
+              className="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-[#e5e2e1] hover:shadow-md hover:border-[#0d631b]/40 transition-all cursor-pointer flex flex-col justify-between group active:scale-98"
+            >
+              <div>
+                {/* Header inside card */}
+                <div className="flex justify-between items-start mb-2.5">
+                  <div>
+                    <h3 className="font-heading font-bold text-base text-[#1b1c1c] group-hover:text-[#0d631b] transition-colors line-clamp-1">
+                      {bank.name}
+                    </h3>
+                    <div className="flex items-center gap-1.5 text-xs text-[#707a6c] mt-0.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#0d631b] flex-shrink-0" />
+                      <span>{bank.distance} • {bank.openingHours}</span>
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ${
+                      bank.isOpen
+                        ? 'bg-[#c9e7ca] text-[#002204]'
+                        : 'bg-[#e5e2e1] text-[#707a6c]'
+                    }`}
+                  >
+                    {bank.isOpen ? 'Buka' : 'Tutup'}
+                  </span>
+                </div>
+
+                {/* Photo */}
+                <div className="h-36 w-full rounded-xl bg-[#f0eded] overflow-hidden mb-3.5 relative">
+                  <img
+                    src={bank.image}
+                    alt={bank.name}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                      !bank.isOpen ? 'grayscale opacity-75' : ''
+                    }`}
+                  />
+                  <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs text-white px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1">
+                    <Star className="w-3 h-3 text-[#ffc107] fill-[#ffc107]" />
+                    <span>{bank.rating}</span>
                   </div>
                 </div>
-                <span
-                  className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider ${
-                    bank.isOpen
-                      ? 'bg-[#c9e7ca] text-[#002204]'
-                      : 'bg-[#e5e2e1] text-[#707a6c]'
-                  }`}
-                >
-                  {bank.isOpen ? 'Buka' : 'Tutup'}
-                </span>
               </div>
 
-              {/* Photo */}
-              <div className="h-36 w-full rounded-xl bg-[#f0eded] overflow-hidden mb-3.5 relative">
-                <img
-                  src={bank.image}
-                  alt={bank.name}
-                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
-                    !bank.isOpen ? 'grayscale opacity-75' : ''
-                  }`}
-                />
-                <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs text-white px-2 py-0.5 rounded-md text-[10px] font-bold flex items-center gap-1">
-                  <Star className="w-3 h-3 text-[#ffc107] fill-[#ffc107]" />
-                  <span>{bank.rating}</span>
+              {/* Waste Tag Badges & Action */}
+              <div className="pt-2 border-t border-[#f0eded] flex items-center justify-between">
+                <div className="flex flex-wrap gap-1.5">
+                  {bank.categories.slice(0, 3).map((cat, i) => (
+                    <span
+                      key={i}
+                      className="bg-[#f6f3f2] text-[#40493d] px-2 py-0.5 rounded text-[10px] font-semibold border border-[#e5e2e1]"
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                  {bank.categories.length > 3 && (
+                    <span className="text-[10px] text-[#707a6c] font-bold self-center">
+                      +{bank.categories.length - 3}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <a
+                    href={getGoogleMapsDirUrl(bank)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="p-1.5 rounded-lg text-gray-400 hover:text-[#0d631b] hover:bg-gray-100 transition-colors"
+                    title="Buka Rute di Google Maps"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <span className="text-xs font-bold text-[#0d631b] flex items-center gap-0.5 group-hover:underline">
+                    <span>Detail</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </div>
             </div>
-
-            {/* Waste Tag Badges & Action */}
-            <div className="pt-2 border-t border-[#f0eded] flex items-center justify-between">
-              <div className="flex flex-wrap gap-1.5">
-                {bank.categories.slice(0, 3).map((cat, i) => (
-                  <span
-                    key={i}
-                    className="bg-[#f6f3f2] text-[#40493d] px-2 py-0.5 rounded text-[10px] font-semibold border border-[#e5e2e1]"
-                  >
-                    {cat}
-                  </span>
-                ))}
-                {bank.categories.length > 3 && (
-                  <span className="text-[10px] text-[#707a6c] font-bold self-center">
-                    +{bank.categories.length - 3}
-                  </span>
-                )}
-              </div>
-
-              <span className="text-xs font-bold text-[#0d631b] flex items-center gap-0.5 group-hover:underline">
-                <span>Detail</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </div>
-        ))}
-      </section>
+          ))}
+        </section>
+      )}
 
       {/* MODAL: BANK SAMPAH DETAIL */}
       {selectedBank && (
@@ -270,6 +281,7 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
               <img
                 src={selectedBank.image}
                 alt={selectedBank.name}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <button
@@ -328,6 +340,16 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
 
               {/* Action Buttons */}
               <div className="flex gap-3 pt-2">
+                <a
+                  href={getGoogleMapsDirUrl(selectedBank)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-[#f6f3f2] hover:bg-[#eae7e7] text-[#0d631b] font-bold text-sm py-3.5 rounded-full transition-all border border-[#e5e2e1] flex items-center justify-center gap-2 text-center"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Rute Google Maps</span>
+                </a>
+
                 <button
                   onClick={() => {
                     const bankName = selectedBank.name;
@@ -347,3 +369,4 @@ export const BankSampahScreen: React.FC<BankSampahScreenProps> = ({
     </div>
   );
 };
+

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Leaf, Eye, EyeOff, Lock, User, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Eye, EyeOff, Lock, User, ArrowLeft } from 'lucide-react';
 import { AppView } from '../../types';
+import { BersihLogo } from '../BersihLogo';
 
 interface AuthScreensProps {
   currentView: 'login' | 'register' | 'otp';
@@ -14,17 +15,17 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
   onLoginSuccess
 }) => {
   // Login State
-  const [loginIdentifier, setLoginIdentifier] = useState('zaidan.eco@email.com');
-  const [loginPassword, setLoginPassword] = useState('password123');
+  const [loginIdentifier, setLoginIdentifier] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   // Register State
-  const [regName, setRegName] = useState('Zaidan Pratama');
-  const [regPhone, setRegPhone] = useState('081234567890');
-  const [regEmail, setRegEmail] = useState('zaidan.eco@email.com');
-  const [regPassword, setRegPassword] = useState('password123');
-  const [regConfirmPassword, setRegConfirmPassword] = useState('password123');
-  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [regName, setRegName] = useState('');
+  const [regPhone, setRegPhone] = useState('');
+  const [regEmail, setRegEmail] = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [regConfirmPassword, setRegConfirmPassword] = useState('');
+  const [agreedTerms, setAgreedTerms] = useState(false);
 
   // OTP State
   const [otpValues, setOtpValues] = useState<string[]>(['', '', '', '', '', '']);
@@ -48,7 +49,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
   // Handle Login Submit
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    onLoginSuccess('Zaidan');
+    onLoginSuccess(loginIdentifier ? loginIdentifier.split('@')[0] : 'Zaidan Pratama');
   };
 
   // Handle Register Submit -> Go to OTP
@@ -90,26 +91,25 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
 
   const handleVerifyOtp = (e: React.FormEvent) => {
     e.preventDefault();
-    onLoginSuccess(regName || 'Zaidan');
+    onLoginSuccess(regName || 'Zaidan Pratama');
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 border border-[#e5e2e1]">
+    <div className="min-h-screen bg-[#fcf9f8] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-6 sm:p-8 border border-[#e5e2e1]/80">
         {/* VIEW: LOGIN */}
         {currentView === 'login' && (
           <div>
             {/* Header / Logo */}
             <div className="text-center mb-6">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-[#c9e7ca] flex items-center justify-center shadow-xs">
-                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-xs">
-                  <Leaf className="w-7 h-7 text-[#0d631b]" />
-                </div>
+              <div className="flex justify-center mb-4">
+                <BersihLogo size="xl" />
               </div>
               <h2 className="font-heading font-extrabold text-2xl text-[#1b1c1c]">
-                Selamat Datang Kembali 👋
+                Selamat Datang Kembali
               </h2>
-              <p className="text-sm text-[#707a6c] mt-1.5 leading-relaxed">
+              <div className="text-2xl mt-1">👋</div>
+              <p className="text-sm text-[#707a6c] mt-2 leading-relaxed max-w-xs mx-auto">
                 Masuk untuk melanjutkan pengelolaan sampah cerdas Anda.
               </p>
             </div>
@@ -117,11 +117,11 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
             {/* Form */}
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1c] mb-1.5">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1.5">
                   Nomor HP / Email
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#707a6c]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9ca3af]">
                     <User className="w-4 h-4" />
                   </span>
                   <input
@@ -130,17 +130,17 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
                     placeholder="Masukkan nomor HP atau email"
-                    className="w-full bg-[#f5f5f5] border border-transparent rounded-lg py-3 pl-10 pr-4 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] focus:ring-1 focus:ring-[#0d631b] transition-all outline-none"
+                    className="w-full bg-[#f3f4f6] border border-transparent rounded-xl py-3 pl-10 pr-4 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] focus:ring-1 focus:ring-[#2e7d32] transition-all outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1c] mb-1.5">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1.5">
                   Password
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#707a6c]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9ca3af]">
                     <Lock className="w-4 h-4" />
                   </span>
                   <input
@@ -149,12 +149,12 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Masukkan password Anda"
-                    className="w-full bg-[#f5f5f5] border border-transparent rounded-lg py-3 pl-10 pr-10 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] focus:ring-1 focus:ring-[#0d631b] transition-all outline-none"
+                    className="w-full bg-[#f3f4f6] border border-transparent rounded-xl py-3 pl-10 pr-10 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] focus:ring-1 focus:ring-[#2e7d32] transition-all outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#707a6c] hover:text-[#0d631b] cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9ca3af] hover:text-[#2e7d32] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -164,8 +164,8 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
               <div className="flex justify-end">
                 <button
                   type="button"
-                  onClick={() => alert('Fitur reset password: Tautan verifikasi telah dikirimkan ke email Anda.')}
-                  className="text-xs font-medium text-[#0d631b] hover:underline cursor-pointer"
+                  onClick={() => alert('Fitur reset password: Link telah dikirim.')}
+                  className="text-xs font-bold text-[#2e7d32] hover:underline cursor-pointer"
                 >
                   Lupa Password?
                 </button>
@@ -173,7 +173,7 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
 
               <button
                 type="submit"
-                className="w-full bg-[#2e7d32] hover:bg-[#0d631b] text-white font-bold text-sm py-3 px-4 rounded-lg transition-all shadow-sm active:scale-98 cursor-pointer mt-2"
+                className="w-full bg-[#2e7d32] hover:bg-[#1b6e2e] text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-sm active:scale-98 cursor-pointer mt-2"
               >
                 MASUK
               </button>
@@ -193,9 +193,9 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('register')}
-              className="w-full bg-white border border-[#2e7d32] text-[#2e7d32] hover:bg-[#c9e7ca]/20 font-bold text-sm py-3 px-4 rounded-lg transition-colors cursor-pointer active:scale-98"
+              className="w-full bg-white border border-[#2e7d32] text-[#2e7d32] hover:bg-[#c9e7ca]/20 font-bold text-sm py-3.5 px-4 rounded-xl transition-colors cursor-pointer active:scale-98"
             >
-              Daftar Akun Baru
+              DAFTAR AKUN BARU
             </button>
           </div>
         )}
@@ -204,22 +204,17 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
         {currentView === 'register' && (
           <div>
             <div className="text-center mb-6">
-              <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-[#c9e7ca] flex items-center justify-center shadow-xs">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-xs">
-                  <Leaf className="w-6 h-6 text-[#0d631b]" />
-                </div>
+              <div className="flex justify-center mb-3">
+                <BersihLogo size="xl" />
               </div>
-              <h2 className="font-heading font-extrabold text-xl text-[#1b1c1c]">
-                Daftar Akun BersihKita
-              </h2>
-              <p className="text-xs text-[#707a6c] mt-1">
+              <p className="text-xs text-[#707a6c] mt-3 leading-relaxed max-w-xs mx-auto">
                 Mari mulai langkah kecil untuk lingkungan yang lebih baik.
               </p>
             </div>
 
             <form onSubmit={handleRegister} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#40493d] mb-1">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1">
                   Nama Lengkap
                 </label>
                 <input
@@ -227,12 +222,13 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                   required
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
-                  className="w-full bg-[#f5f5f5] border border-transparent rounded-lg px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] outline-none"
+                  placeholder="Masukkan nama lengkap"
+                  className="w-full bg-[#f3f4f6] border border-transparent rounded-xl px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#40493d] mb-1">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1">
                   Nomor Handphone
                 </label>
                 <input
@@ -240,12 +236,13 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                   required
                   value={regPhone}
                   onChange={(e) => setRegPhone(e.target.value)}
-                  className="w-full bg-[#f5f5f5] border border-transparent rounded-lg px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] outline-none"
+                  placeholder="08xxxxxxxxxx"
+                  className="w-full bg-[#f3f4f6] border border-transparent rounded-xl px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#40493d] mb-1">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1">
                   Email
                 </label>
                 <input
@@ -253,12 +250,13 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                   required
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
-                  className="w-full bg-[#f5f5f5] border border-transparent rounded-lg px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] outline-none"
+                  placeholder="nama@email.com"
+                  className="w-full bg-[#f3f4f6] border border-transparent rounded-xl px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#40493d] mb-1">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1">
                   Kata Sandi
                 </label>
                 <input
@@ -266,12 +264,13 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                   required
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
-                  className="w-full bg-[#f5f5f5] border border-transparent rounded-lg px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] outline-none"
+                  placeholder="Minimal 8 karakter"
+                  className="w-full bg-[#f3f4f6] border border-transparent rounded-xl px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#40493d] mb-1">
+                <label className="block text-xs font-bold text-[#1b1c1c] mb-1">
                   Konfirmasi Kata Sandi
                 </label>
                 <input
@@ -279,105 +278,112 @@ export const AuthScreens: React.FC<AuthScreensProps> = ({
                   required
                   value={regConfirmPassword}
                   onChange={(e) => setRegConfirmPassword(e.target.value)}
-                  className="w-full bg-[#f5f5f5] border border-transparent rounded-lg px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#0d631b] outline-none"
+                  placeholder="Ulangi kata sandi"
+                  className="w-full bg-[#f3f4f6] border border-transparent rounded-xl px-3.5 py-2.5 text-sm text-[#1b1c1c] focus:bg-white focus:border-[#2e7d32] outline-none"
                 />
               </div>
 
-              <div className="flex items-start gap-2.5 pt-2">
+              <div className="flex items-start gap-2.5 pt-1">
                 <input
                   type="checkbox"
                   id="terms"
                   checked={agreedTerms}
                   onChange={(e) => setAgreedTerms(e.target.checked)}
-                  className="w-4 h-4 rounded text-[#0d631b] focus:ring-[#0d631b] mt-0.5"
+                  className="mt-0.5 w-4 h-4 rounded text-[#2e7d32] focus:ring-[#2e7d32] border-gray-300 cursor-pointer"
                 />
-                <label htmlFor="terms" className="text-xs text-[#707a6c] leading-tight">
-                  Saya menyetujui <span className="text-[#0d631b] font-medium underline">Syarat & Ketentuan</span> serta <span className="text-[#0d631b] font-medium underline">Kebijakan Privasi</span>.
+                <label htmlFor="terms" className="text-xs text-[#707a6c] leading-tight cursor-pointer">
+                  Saya menyetujui <span className="text-[#2e7d32] font-semibold underline">Syarat & Ketentuan</span> serta <span className="text-[#2e7d32] font-semibold underline">Kebijakan Privasi</span>.
                 </label>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#2e7d32] hover:bg-[#0d631b] text-white font-bold text-sm py-3 px-4 rounded-lg transition-all shadow-sm active:scale-98 cursor-pointer mt-4"
+                className="w-full bg-[#2e7d32] hover:bg-[#1b6e2e] text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-sm cursor-pointer mt-4"
               >
                 Daftar
               </button>
+            </form>
 
-              <p className="text-center text-xs text-[#707a6c] pt-2">
+            <div className="text-center mt-5">
+              <p className="text-xs text-[#707a6c]">
                 Sudah punya akun?{' '}
                 <button
                   type="button"
                   onClick={() => onNavigate('login')}
-                  className="text-[#0d631b] font-bold hover:underline cursor-pointer"
+                  className="text-[#2e7d32] font-bold hover:underline cursor-pointer"
                 >
                   Masuk
                 </button>
               </p>
-            </form>
+            </div>
           </div>
         )}
 
-        {/* VIEW: OTP VERIFICATION */}
+        {/* VIEW: OTP */}
         {currentView === 'otp' && (
           <div>
             <button
               onClick={() => onNavigate('register')}
-              className="text-[#40493d] hover:text-[#1b1c1c] text-xs font-semibold flex items-center gap-1.5 mb-6 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-xs text-[#707a6c] hover:text-[#0d631b] mb-4 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali</span>
             </button>
 
-            <div className="mb-6">
-              <h2 className="font-heading font-extrabold text-2xl text-[#1b1c1c] mb-1.5">
+            <div className="text-center mb-6">
+              <div className="flex justify-center mb-3">
+                <BersihLogo size="xl" />
+              </div>
+              <h2 className="font-heading font-extrabold text-xl text-[#1b1c1c]">
                 Verifikasi Nomor HP
               </h2>
-              <p className="text-sm text-[#707a6c]">
-                Kami telah mengirim kode verifikasi 6-digit ke <span className="font-semibold text-[#1b1c1c]">{regPhone}</span>.
+              <p className="text-xs text-[#707a6c] mt-1.5 leading-relaxed">
+                Masukkan kode 6 digit yang telah kami kirimkan ke nomor <strong className="text-[#1b1c1c]">{regPhone || '0812-3456-7890'}</strong>
               </p>
             </div>
 
             <form onSubmit={handleVerifyOtp} className="space-y-6">
-              <div className="flex justify-between gap-1.5 sm:gap-2">
-                {otpValues.map((val, idx) => (
+              {/* 6 Digit Inputs */}
+              <div className="flex justify-between gap-2 max-w-[280px] mx-auto">
+                {otpValues.map((digit, idx) => (
                   <input
                     key={idx}
                     ref={(el) => (otpInputsRef.current[idx] = el)}
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
-                    value={val}
+                    value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    className="w-11 h-14 sm:w-12 sm:h-14 text-center font-heading font-bold text-xl rounded-lg bg-[#f5f5f5] border border-transparent focus:bg-white focus:border-[#2e7d32] focus:ring-2 focus:ring-[#2e7d32]/20 transition-all outline-none"
+                    className="w-10 h-12 text-center text-lg font-extrabold text-[#1b1c1c] bg-[#f3f4f6] border border-transparent rounded-xl focus:bg-white focus:border-[#2e7d32] focus:ring-2 focus:ring-[#2e7d32]/20 outline-none transition-all"
                   />
                 ))}
               </div>
 
-              <div className="text-center text-xs text-[#707a6c]">
-                {!canResend ? (
-                  <p>
-                    Kirim ulang dalam <span className="font-bold text-[#0d631b]">00:{otpTimer < 10 ? `0${otpTimer}` : otpTimer}</span>
-                  </p>
-                ) : (
+              <div className="text-center">
+                {canResend ? (
                   <button
                     type="button"
                     onClick={() => {
                       setOtpTimer(45);
                       setCanResend(false);
                     }}
-                    className="font-bold text-[#0d631b] hover:underline cursor-pointer"
+                    className="text-xs text-[#2e7d32] font-bold hover:underline cursor-pointer"
                   >
-                    Kirim Ulang Kode
+                    Kirim Ulang Kode OTP
                   </button>
+                ) : (
+                  <p className="text-xs text-[#707a6c]">
+                    Kirim ulang dalam <span className="font-bold text-[#1b1c1c]">{otpTimer}s</span>
+                  </p>
                 )}
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#2e7d32] hover:bg-[#0d631b] text-white font-bold text-sm py-3 px-4 rounded-lg transition-all shadow-sm active:scale-98 cursor-pointer"
+                className="w-full bg-[#2e7d32] hover:bg-[#1b6e2e] text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-all shadow-sm active:scale-98 cursor-pointer"
               >
-                Verifikasi
+                Verifikasi & Lanjutkan
               </button>
             </form>
           </div>

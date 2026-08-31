@@ -33,6 +33,8 @@ export interface BankSampah {
   address: string;
   district: string;
   distance: string;
+  lat?: number;
+  lng?: number;
   isOpen: boolean;
   openingHours: string;
   categories: string[];

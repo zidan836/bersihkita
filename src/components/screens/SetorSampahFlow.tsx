@@ -47,7 +47,7 @@ export const SetorSampahFlow: React.FC<SetorSampahFlowProps> = ({
   const [pickupDate, setPickupDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [pickupTime, setPickupTime] = useState<string>('09:00');
   const [notes, setNotes] = useState<string>('Titip di pos satpam depan');
-  const [selectedBankSampah, setSelectedBankSampah] = useState<string>('Bank Sampah Sejahtera');
+  const [selectedBankSampah, setSelectedBankSampah] = useState<string>('Bank Sampah Gedawang Asri');
 
   // Calculate points
   const matchedCat = WASTE_CATEGORIES.find((c) => c.name.toLowerCase() === selectedCategory.toLowerCase()) || WASTE_CATEGORIES[2];
