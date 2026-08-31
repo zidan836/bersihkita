@@ -163,7 +163,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </section>
 
-      {/* 2.5. Imron AI Chat Interactive Banner */}
+      {/* 2.5. Pak Eko AI Chat Interactive Banner */}
       <section 
         onClick={() => onNavigate('chat-ai')}
         className="bg-gradient-to-r from-[#0d631b] via-[#166527] to-[#1e7e34] rounded-3xl p-4.5 text-white shadow-[0_6px_20px_rgba(13,99,27,0.25)] relative overflow-hidden cursor-pointer hover:shadow-lg transition-all group active:scale-98"
@@ -173,7 +173,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <div className="w-13 h-13 rounded-2xl overflow-hidden ring-2 ring-white/40 shadow-sm group-hover:scale-105 transition-transform flex-shrink-0 bg-[#c9e7ca]">
               <img
                 src={PAK_IMRON_PHOTO}
-                alt="Pak Imron AI"
+                alt="Pak Eko AI"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
@@ -181,7 +181,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-heading font-extrabold text-base tracking-tight text-white">
-                  Tanya Pak Imron (AI)
+                  Tanya Pak Eko (AI)
                 </span>
                 <span className="bg-[#c9e7ca] text-[#07200e] text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
                   <Sparkles className="w-2.5 h-2.5" />

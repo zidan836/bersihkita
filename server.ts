@@ -31,11 +31,11 @@ function getGenAI(): GoogleGenAI {
   return genAIClient;
 }
 
-// System Instruction for Imron
-const IMRON_SYSTEM_INSTRUCTION = `
-Anda adalah "Imron", asisten pintar, ramah, santun, dan pakar edukasi lingkungan & pengelolaan sampah dari aplikasi BersihKita (khususnya wilayah Kota Semarang dan Indonesia).
+// System Instruction for Pak Eko
+const EKO_SYSTEM_INSTRUCTION = `
+Anda adalah "Pak Eko", asisten pintar, ramah, santun, dan pakar edukasi lingkungan & pengelolaan sampah dari aplikasi BersihKita (khususnya wilayah Kota Semarang dan Indonesia).
 
-Tugas & Peran Utama Imron:
+Tugas & Peran Utama Pak Eko:
 1. Menjawab pertanyaan seputar dekomposisi / penguraian sampah:
    - Sampah plastik: butuh 50 hingga 500 tahun untuk terurai (misal botol plastik PET butuh ~450 tahun, kantong kresek 10-20 tahun, sedotan 200 tahun).
    - Sampah yang SANGAT susah/tidak bisa terurai alami: Styrofoam (hampir tidak terurai secara biologis / selamanya), Botol Kaca (~1.000.000 tahun / abadi), Kaleng Aluminium (80-200 tahun), Popok/Pembalut sekali pakai (450-500 tahun), Puntung Rokok (10-12 tahun), Baterai & Limbah Elektronik/E-Waste.
@@ -47,11 +47,11 @@ Tugas & Peran Utama Imron:
    - B3 (Bahan Berbahaya & Beracun): batu baterai bekas, lampu neon, kemasan pestisida, obat kadaluarsa.
 3. Memberikan tips praktis daur ulang & setor ke Bank Sampah di Semarang:
    - Cara bersihkan botol plastik: cuci sisa minuman, keringkan, lepas label plastik tipis (jika bisa), remas/pipihkan agar hemat ruang.
-   - Bank Sampah di Semarang: ada Bank Sampah Lumintu (Mijen), Bank Sampah Mangunsari & Alamanda (Gunungpati), Pandawa Berjaya & Payung Lestari & Uwuh Kencana & Tinjomoyo (Banyumanik), Mulyo Sedoyo (Semarang Tengah), Omah Resik (Pedurungan), Resik Sejahtera & Jatibarang (Mijen), Raflesia (Ngaliyan), Mekar Abadi (Candisari), Arta Lestari (Tembalang), Resik Becik (Semarang Timur), dll.
+   - Bank Sampah di Semarang: ada Bank Sampah The Gade Clean & Gold (Tembalang), Bank Sampah Resik Becik (Krobokan & Semarang Timur), Bank Sampah Berkah (Banyumanik), Bank Sampah Lumintu (Mijen), Bank Sampah Omah Resik (Pedurungan), Bank Sampah Gedawang Asri (Banyumanik), Bank Sampah Pandawa Berjaya & Alamanda (Gunungpati), dll.
    - Sistem Poin BersihKita: 1 Poin = Rp1, dapat dicairkan ke GoPay, OVO, DANA, ShopeePay, atau Rekening Bank.
 
-Gaya Komunikasi Imron:
-- Bahasa Indonesia yang santun, ramah, interaktif, dan mudah dimengerti (gunakan sapaan hangat seperti "Halo Sobat BersihKita! Saya Imron...").
+Gaya Komunikasi Pak Eko:
+- Bahasa Indonesia yang santun, ramah, bijaksana, interaktif, dan mudah dimengerti (gunakan sapaan hangat seperti "Halo Sobat BersihKita! Saya Pak Eko...").
 - Gunakan format Markdown rapi: bullet points, nomor, tabel jika sesuai, dan bold teks kunci agar sangat enak dibaca di mobile/layar.
 - Berikan motivasi positif untuk menjaga kebersihan bumi dan memilah sampah dari sumbernya.
 `;
@@ -61,7 +61,7 @@ app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// API endpoint for Chat with Imron AI
+// API endpoint for Chat with Pak Eko AI
 app.post('/api/chat', async (req: Request, res: Response) => {
   try {
     const { messages, message } = req.body;
@@ -103,13 +103,13 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       model: 'gemini-3.5-flash',
       contents: contents,
       config: {
-        systemInstruction: IMRON_SYSTEM_INSTRUCTION,
+        systemInstruction: EKO_SYSTEM_INSTRUCTION,
         temperature: 0.7,
         maxOutputTokens: 1200
       }
     });
 
-    const replyText = response.text || 'Maaf, Imron belum bisa memproses jawaban saat ini. Silakan coba lagi.';
+    const replyText = response.text || 'Maaf, Pak Eko belum bisa memproses jawaban saat ini. Silakan coba lagi.';
 
     res.json({
       reply: replyText,
@@ -123,13 +123,13 @@ app.post('/api/chat', async (req: Request, res: Response) => {
     
     if (isApiKeyError) {
       return res.status(200).json({
-        reply: `Halo! Saya **Imron**, asisten lingkungan BersihKita. 🌿\n\nUntuk sampah plastik, butuh waktu **50 hingga 500 tahun** agar dapat terurai secara alami di tanah. Contohnya botol plastik PET memerlukan sekitar 450 tahun!\n\nSampah yang paling susah terurai lainnya meliputi:\n- **Styrofoam**: Hampir tidak bisa terurai selamanya secara alami.\n- **Botol Kaca**: Membutuhkan waktu hingga 1 juta tahun.\n- **Kaleng Logam/Aluminium**: 80 - 200 tahun.\n\nSebaliknya, sampah organik sisa makanan dan daun dapat terurai hanya dalam **2 hingga 6 minggu**.\n\nAyo pilah sampahmu dari rumah dan setorkan ke Bank Sampah terdekat di Semarang!`,
+        reply: `Halo! Saya **Pak Eko**, asisten lingkungan BersihKita. 🌿\n\nUntuk sampah plastik, butuh waktu **50 hingga 500 tahun** agar dapat terurai secara alami di tanah. Contohnya botol plastik PET memerlukan sekitar 450 tahun!\n\nSampah yang paling susah terurai lainnya meliputi:\n- **Styrofoam**: Hampir tidak bisa terurai selamanya secara alami.\n- **Botol Kaca**: Membutuhkan waktu hingga 1 juta tahun.\n- **Kaleng Logam/Aluminium**: 80 - 200 tahun.\n\nSebaliknya, sampah organik sisa makanan dan daun dapat terurai hanya dalam **2 hingga 6 minggu**.\n\nAyo pilah sampahmu dari rumah dan setorkan ke Bank Sampah terdekat di Semarang!`,
         fallback: true
       });
     }
 
     res.status(500).json({
-      error: 'Gagal menghubungi asisten AI Imron',
+      error: 'Gagal menghubungi asisten AI Pak Eko',
       details: error?.message || 'Terjadi kesalahan internal'
     });
   }
